@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Trắc Nghiệm Pháp Luật Đại Cương</title>
   <style>
-    /* CSS độc lập không phụ thuộc thư viện ngoài, chạy tốt trên GitHub Pages */
+    /* CSS độc lập, không phụ thuộc file ngoài, chạy ổn định trên GitHub Pages */
     :root {
       --bg: #f8fafc;
       --surface: #ffffff;
@@ -42,7 +42,9 @@
       --danger-text: #fb7185;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -55,7 +57,9 @@
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .hidden { display: none !important; }
+    .hidden {
+      display: none !important;
+    }
 
     header {
       position: sticky;
@@ -99,7 +103,7 @@
       height: 38px;
       border-radius: 12px;
       background: var(--primary);
-      color: #fff;
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -220,7 +224,9 @@
       scrollbar-width: none;
     }
 
-    .topic-tabs::-webkit-scrollbar { display: none; }
+    .topic-tabs::-webkit-scrollbar {
+      display: none;
+    }
 
     .topic-tab {
       border: 1px solid var(--border);
@@ -260,8 +266,13 @@
       font-weight: 600;
     }
 
-    .stat-correct { color: var(--success-text); }
-    .stat-wrong { color: var(--danger-text); }
+    .stat-correct {
+      color: var(--success-text);
+    }
+
+    .stat-wrong {
+      color: var(--danger-text);
+    }
 
     .quiz-actions {
       display: flex;
@@ -465,8 +476,13 @@
       margin-left: auto;
     }
 
-    .opt-btn.correct .opt-tag { color: var(--success-text); }
-    .opt-btn.wrong .opt-tag { color: var(--danger-text); }
+    .opt-btn.correct .opt-tag {
+      color: var(--success-text);
+    }
+
+    .opt-btn.wrong .opt-tag {
+      color: var(--danger-text);
+    }
 
     .empty-state {
       text-align: center;
@@ -534,8 +550,8 @@
             <button id="modeQuizBtn" type="button" class="mode-btn">Luyện thi</button>
           </div>
 
-          <button id="themeToggleBtn" type="button" class="icon-btn" aria-label="Đổi giao diện Sáng/Tối">
-            <span id="themeLabel">Giao diện Tối</span>
+          <button id="themeToggleBtn" type="button" class="icon-btn" aria-label="Đổi giao diện Tối/Sáng">
+            <span id="themeLabel">Giao diện</span>
           </button>
         </div>
       </div>
@@ -568,7 +584,7 @@
           <div class="progress-track">
             <div id="progressBar" class="progress-fill"></div>
           </div>
-          <button id="shuffleQuizBtn" type="button" class="btn-shuffle">Đảo / Random lại</button>
+          <button id="shuffleQuizBtn" type="button" class="btn-shuffle">Random lại</button>
           <button id="resetQuizBtn" type="button" class="btn-reset">Làm lại bài</button>
         </div>
       </div>
@@ -578,7 +594,7 @@
   <main>
     <div class="container">
       <div class="meta-bar">
-        <p id="resultCountText" style="margin:0;">Đang hiển thị 76 câu hỏi</p>
+        <p id="resultCountText" style="margin:0;">Đang tải dữ liệu...</p>
       </div>
 
       <div id="questionsContainer" class="questions-list"></div>
@@ -599,20 +615,11 @@
   </footer>
 
   <script>
-    // ==========================================
-    // CƠ SỞ DỮ LIỆU CÂU HỎI ĐẦY ĐỦ 5 BÀI (76 CÂU)
-    // ==========================================
-    const TOPICS = [
-      { id: 'all', name: 'Tất cả (76)', shortName: 'Tất cả' },
-      { id: 1, name: 'Bài 1: Nhà nước & Pháp luật (15)', shortName: 'Bài 1: Nhà nước & PL' },
-      { id: 2, name: 'Bài 2: Hiến pháp (15)', shortName: 'Bài 2: Hiến pháp' },
-      { id: 3, name: 'Bài 3: Pháp luật Lao động (24)', shortName: 'Bài 3: Luật Lao động' },
-      { id: 4, name: 'Bài 4: Phòng, chống tham nhũng (15)', shortName: 'Bài 4: PCTN' },
-      { id: 5, name: 'Bài 5: Bảo vệ NTD (7)', shortName: 'Bài 5: Bảo vệ NTD' }
-    ];
-
+    // =========================================================================
+    // CƠ SỞ DỮ LIỆU CÂU HỎI TRẮC NGHIỆM PHÁP LUẬT (ĐẦY ĐỦ BÀI 3 CÂU 1 -> CÂU 38)
+    // =========================================================================
     const QUESTIONS = [
-      // ================= BÀI 1: MỘT SỐ VẤN ĐỀ CHUNG VỀ NHÀ NƯỚC VÀ PHÁP LUẬT (15 câu) =================
+      // ----------------- BÀI 1: MỘT SỐ VẤN ĐỀ CHUNG VỀ NHÀ NƯỚC VÀ PHÁP LUẬT (15 câu) -----------------
       {
         id: 'B1-1',
         topic: 1,
@@ -824,7 +831,7 @@
         answer: 'D'
       },
 
-      // ================= BÀI 2: HIẾN PHÁP (15 câu) =================
+      // ----------------- BÀI 2: HIẾN PHÁP (15 câu) -----------------
       {
         id: 'B2-1',
         topic: 2,
@@ -942,12 +949,12 @@
         topic: 2,
         topicLabel: 'Bài 2: Hiến pháp',
         qNum: 'Câu 9',
-        question: 'Hiến pháp là ngành luật độc lập trong hệ thống pháp luật Việt Nam vì:',
+        question: 'Theo Hiến pháp năm 2013, nhiệm kỳ của mỗi khóa Quốc hội là bao nhiêu năm?',
         options: {
-          A: 'Có đối tượng điều chỉnh riêng.',
-          B: 'Có phương pháp điều chỉnh riêng.',
-          C: 'Có đối tượng điều chỉnh riêng và phương pháp điều chỉnh riêng.',
-          D: 'Hiến pháp chi phối các ngành luật khác.'
+          A: '03 năm.',
+          B: '04 năm.',
+          C: '05 năm.',
+          D: '06 năm.'
         },
         answer: 'C'
       },
@@ -956,40 +963,40 @@
         topic: 2,
         topicLabel: 'Bài 2: Hiến pháp',
         qNum: 'Câu 10',
-        question: 'Đối tượng điều chỉnh của ngành luật Hiến pháp là:',
+        question: 'Theo Hiến pháp năm 2013, cơ quan nào là cơ quan hành chính Nhà nước cao nhất của nước Cộng Hòa Xã Hội Chủ Nghĩa Việt Nam, thực hiện quyền hành pháp, là cơ quan chấp hành của Quốc hội?',
         options: {
-          A: 'Tất cả các quan hệ xã hội.',
-          B: 'Các quan hệ xã hội liên quan đến Nhà nước.',
-          C: 'Các quan hệ xã hội cơ bản nhất, quan trọng nhất liên quan đến việc tổ chức quyền lực Nhà nước.',
-          D: 'Các quan hệ xã hội có một bên trong quan hệ là cơ quan Nhà nước.'
+          A: 'Chính phủ.',
+          B: 'Quốc hội.',
+          C: 'Viện kiểm sát nhân dân tối cao.',
+          D: 'Tòa án nhân dân tối cao.'
         },
-        answer: 'C'
+        answer: 'A'
       },
       {
         id: 'B2-11',
         topic: 2,
         topicLabel: 'Bài 2: Hiến pháp',
         qNum: 'Câu 11',
-        question: 'Hiến pháp Nước Cộng hòa Xã hội Chủ nghĩa Việt Nam năm 2013 có bao nhiêu chương và bao nhiêu điều?',
+        question: 'Theo Hiến pháp năm 2013, công dân đủ bao nhiêu tuổi trở lên có quyền bầu cử và đủ bao nhiêu tuổi trở lên có quyền ứng cử vào Quốc hội, Hội đồng nhân dân?',
         options: {
-          A: '11 chương, 120 điều.',
-          B: '12 chương, 121 điều.',
-          C: '13 chương, 122 điều.',
-          D: '14 chương, 123 điều.'
+          A: 'Đủ 18 tuổi trở lên có quyền bầu cử; đủ 20 tuổi trở lên có quyền ứng cử.',
+          B: 'Đủ 18 tuổi trở lên có quyền bầu cử; đủ 21 tuổi trở lên có quyền ứng cử.',
+          C: 'Đủ 20 tuổi trở lên có quyền bầu cử; đủ 21 tuổi trở lên có quyền ứng cử.',
+          D: 'Đủ 20 tuổi trở lên có quyền bầu cử; đủ 22 tuổi trở lên có quyền ứng cử.'
         },
-        answer: 'A'
+        answer: 'B'
       },
       {
         id: 'B2-12',
         topic: 2,
         topicLabel: 'Bài 2: Hiến pháp',
         qNum: 'Câu 12',
-        question: 'Theo Hiến pháp năm 2013, công dân có quyền khiếu nại, tố cáo với cơ quan nhà nước có thẩm quyền về những việc làm trái pháp luật của cơ quan nhà nước, tổ chức kinh tế, tổ chức xã hội, đơn vị vũ trang nhân dân hoặc bất cứ cá nhân nào được quy định tại:',
+        question: 'Theo Hiến pháp năm 2013, nguyên thủ quốc gia, thay mặt nước Cộng hòa xã hội chủ nghĩa Việt Nam về đối nội và đối ngoại là ai?',
         options: {
-          A: 'Điều 20, 21 Hiến pháp 2013.',
-          B: 'Điều 30, 31 Hiến pháp 2013.',
-          C: 'Điều 40, 41 Hiến pháp 2013.',
-          D: 'Điều 50, 51 Hiến pháp 2013.'
+          A: 'Chủ tịch Quốc hội.',
+          B: 'Chủ tịch nước.',
+          C: 'Tổng Bí thư.',
+          D: 'Thủ tướng Chính phủ.'
         },
         answer: 'B'
       },
@@ -998,12 +1005,12 @@
         topic: 2,
         topicLabel: 'Bài 2: Hiến pháp',
         qNum: 'Câu 13',
-        question: 'Theo Hiến pháp năm 2013, công dân có quyền học tập, quyền nghiên cứu khoa học và công nghệ, quyền sáng tạo văn học nghệ thuật và thụ hưởng lợi ích từ hoạt động đó; có quyền xác định dân tộc của mình, sử dụng ngôn ngữ mẹ đẻ, lựa chọn ngôn ngữ để giao tiếp được quy định tại:',
+        question: 'Theo Hiến pháp năm 2013, cơ quan thực hành quyền công tố và kiểm sát các hoạt động tư pháp là cơ quan nào?',
         options: {
-          A: 'Điều 19 đến Điều 23 Hiến pháp 2013.',
-          B: 'Điều 29 đến Điều 33 Hiến pháp 2013.',
-          C: 'Điều 39 đến Điều 43 Hiến pháp 2013.',
-          D: 'Điều 49 đến Điều 53 Hiến pháp 2013.'
+          A: 'Chính phủ.',
+          B: 'Quốc hội.',
+          C: 'Viện kiểm sát nhân dân.',
+          D: 'Tòa án nhân dân.'
         },
         answer: 'C'
       },
@@ -1012,12 +1019,12 @@
         topic: 2,
         topicLabel: 'Bài 2: Hiến pháp',
         qNum: 'Câu 14',
-        question: 'Theo Hiến pháp năm 2013, công dân có nghĩa vụ: Trung thành với Tổ quốc. Thực hiện nghĩa vụ quân sự và tham gia xây dựng quốc phòng toàn dân. Tuân theo Hiến pháp và pháp luật. Tham gia bảo vệ an ninh quốc gia, trật tự, an toàn xã hội và chấp hành những quy tắc sinh hoạt công cộng. Bảo vệ môi trường. Nộp thuế theo luật định được quy định tại:',
+        question: 'Theo Hiến pháp năm 2013, cơ quan xét xử của nước Cộng Hòa Xã Hội Chủ Nghĩa Việt Nam, thực hiện quyền tư pháp là cơ quan nào?',
         options: {
-          A: 'Điều 15 đến Điều 18 Hiến pháp 2013.',
-          B: 'Điều 25 đến Điều 28 Hiến pháp 2013.',
-          C: 'Điều 35 đến Điều 38 Hiến pháp 2013.',
-          D: 'Điều 43 đến Điều 47 Hiến pháp 2013.'
+          A: 'Chính phủ.',
+          B: 'Quốc hội.',
+          C: 'Viện kiểm sát nhân dân.',
+          D: 'Tòa án nhân dân.'
         },
         answer: 'D'
       },
@@ -1026,17 +1033,17 @@
         topic: 2,
         topicLabel: 'Bài 2: Hiến pháp',
         qNum: 'Câu 15',
-        question: 'Chính phủ chịu trách nhiệm và báo cáo trước:',
+        question: 'Theo Hiến pháp năm 2013, chính quyền địa phương gồm cấp nào?',
         options: {
-          A: 'Chính phủ chịu trách nhiệm trước Quốc hội và báo cáo công tác trước Quốc hội, Chủ tịch Quốc hội.',
-          B: 'Chính phủ chịu trách nhiệm trước Quốc hội và báo cáo công tác trước Quốc hội, Ủy ban thường vụ Quốc hội.',
-          C: 'Chính phủ chịu trách nhiệm trước Quốc hội và báo cáo công tác trước Quốc hội, Ủy ban thường vụ Quốc hội, Chủ tịch nước.',
-          D: 'Chính phủ chịu trách nhiệm trước Quốc hội và báo cáo công tác trước Ủy ban thường vụ Quốc hội.'
+          A: 'Cấp tỉnh và cấp huyện.',
+          B: 'Cấp huyện và cấp xã.',
+          C: 'Cấp tỉnh, cấp huyện và cấp xã.',
+          D: 'Cấp tỉnh, cấp huyện, cấp xã và đơn vị hành chính - kinh tế đặc biệt.'
         },
-        answer: 'C'
+        answer: 'D'
       },
 
-      // ================= BÀI 3: PHÁP LUẬT LAO ĐỘNG (24 câu đầy đủ từ tài liệu) =================
+      // ----------------- BÀI 3: PHÁP LUẬT LAO ĐỘNG (ĐẦY ĐỦ CÂU 1 -> CÂU 38) -----------------
       {
         id: 'B3-1',
         topic: 3,
@@ -1098,14 +1105,112 @@
         topic: 3,
         topicLabel: 'Bài 3: Pháp luật Lao động',
         qNum: 'Câu 5',
-        question: 'Theo quy định của Bộ Luật Lao động năm 2019, hợp đồng lao động có hiệu lực khi nào?',
+        question: 'Theo quy định của Bộ Luật Lao động năm 2019, hợp đồng lao động là gì?',
         options: {
-          A: 'Có hiệu lực kể từ ngày các bên giao kết, trừ trường hợp hai bên có thỏa thuận khác hoặc pháp luật có quy định khác.',
-          B: 'Có hiệu lực sau 07 ngày kể từ ngày ký kết.',
-          C: 'Có hiệu lực sau 15 ngày kể từ ngày ký kết.',
-          D: 'Có hiệu lực kể từ ngày người lao động bắt đầu thử việc.'
+          A: 'Hợp đồng lao động là sự thỏa thuận giữa người lao động và người sử dụng lao động về việc làm có trả công, điều kiện lao động, quyền và nghĩa vụ của mỗi bên trong quan hệ lao động.',
+          B: 'Hợp đồng lao động là sự thỏa thuận giữa người lao động và người sử dụng lao động về việc làm có trả công, tiền lương, điều kiện lao động, quyền và nghĩa vụ của mỗi bên trong quan hệ lao động.',
+          C: 'Hợp đồng lao động là thỏa thuận giữa người lao động và người sử dụng lao động về tiền lương, tiền công trong quan hệ lao động.',
+          D: 'Hợp đồng lao động là sự thỏa thuận giữa người lao động và người sử dụng lao động về công việc, tiền lương, thời giờ làm việc, thời giờ nghỉ ngơi và các quyền, nghĩa vụ khác trong quan hệ lao động.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B3-6',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 6',
+        question: 'Theo quy định của Bộ Luật Lao động năm 2019, có mấy loại hợp đồng lao động?',
+        options: {
+          A: '2 loại, gồm: hợp đồng lao động không xác định thời hạn và hợp đồng lao động xác định thời hạn.',
+          B: '3 loại, gồm: hợp đồng lao động không xác định thời hạn, hợp đồng lao động 1 năm và hợp đồng lao động có thời hạn từ 1 đến 3 năm.',
+          C: '3 loại, gồm: hợp đồng lao động không xác định thời hạn, hợp đồng lao động 1 năm và hợp đồng lao động có thời hạn từ 1 đến 3 năm.',
+          D: '4 loại, gồm: hợp đồng lao động không xác định thời hạn, hợp đồng lao động 6 tháng, hợp đồng lao động 1 năm và hợp đồng lao động có thời hạn từ 1 đến 3 năm.'
         },
         answer: 'A'
+      },
+      {
+        id: 'B3-7',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 7',
+        question: 'Hành vi nào người sử dụng lao động không được làm khi giao kết, thực hiện hợp đồng lao động?',
+        options: {
+          A: 'Giữ bản chính giấy tờ tùy thân, văn bằng, chứng chỉ của người lao động.',
+          B: 'Yêu cầu người lao động phải thực hiện biện pháp bảo đảm bằng tiền hoặc tài sản khác cho việc thực hiện hợp đồng lao động.',
+          C: 'Buộc người lao động thực hiện hợp đồng lao động để trả nợ cho người sử dụng lao động.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B3-8',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 8',
+        question: 'Theo quy định của Bộ Luật Lao động năm 2019, hợp đồng lao động gồm những nội dung gì ?',
+        options: {
+          A: 'Công việc và địa điểm làm việc; Thời hạn Hợp đồng lao động.',
+          B: 'Chế độ nâng bậc lương, bảo hiểm xã hội và bảo hiểm y tế.',
+          C: 'Thời giờ làm việc, thời giờ nghỉ ngơi.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B3-9',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 9',
+        question: 'Theo quy định của Bộ Luật Lao động năm 2019, hợp đồng lao động có hiệu lực khi nào?',
+        options: {
+          A: 'Hợp đồng lao động có hiệu lực kể từ ngày các bên giao kết trừ trường hợp hai bên có thỏa thuận khác hoặc pháp luật có quy định khác.',
+          B: 'Kể từ ngày hai bên thoả thuận.',
+          C: 'Kể từ ngày người lao động bắt đầu làm việc.',
+          D: 'Cả A, B và C đều sai.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B3-10',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 10',
+        question: 'Theo quy định của Bộ Luật Lao động năm 2019, nguyên tắc giao kết hợp đồng lao động là gì?',
+        options: {
+          A: 'Tự nguyện, bình đẳng, thiện chí, hợp tác và trung thực.',
+          B: 'Tự do giao kết hợp đồng lao động nhưng không được trái pháp luật, thỏa ước lao động tập thể và đạo đức xã hội.',
+          C: 'Tự do, bình đẳng, tự nguyện và không trái pháp luật.',
+          D: 'A và B đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B3-11',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 11',
+        question: 'Theo quy định của Bộ Luật Lao động năm 2019, hợp đồng nào dưới đây có thể giao kết bằng lời nói?',
+        options: {
+          A: 'Đối với hợp đồng có thời hạn dưới 01 tháng, trừ các trường hợp pháp luật quy định.',
+          B: 'Đối với hợp đồng có thời hạn từ 3 tháng đến dưới 6 tháng.',
+          C: 'Đối với hợp đồng có thời hạn từ 6 tháng đến dưới 12 tháng.',
+          D: 'Đối với hợp đồng có thời hạn dưới 24 tháng.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B3-12',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 12',
+        question: 'Theo quy định của Bộ Luật Lao động năm 2019, loại hợp đồng nào dưới đây không áp dụng thời gian thử việc?',
+        options: {
+          A: 'Hợp đồng lao động có xác định thời hạn.',
+          B: 'Hợp đồng lao động không xác định thời hạn.',
+          C: 'Hợp đồng lao động có thời hạn dưới 01 tháng.',
+          D: 'Cả A, B và C đều sai.'
+        },
+        answer: 'D'
       },
       {
         id: 'B3-13',
@@ -1198,10 +1303,10 @@
         qNum: 'Câu 19',
         question: 'Theo quy định của Bộ Luật Lao động năm 2019, tiền lương của người lao động được trả như thế nào?',
         options: {
-          A: 'Do hai bên thỏa thuận trong hợp đồng, mức lương không được thấp hơn mức lương tối thiểu do Nhà nước quy định.',
+          A: 'Do hai bên thoả thuận trong hợp đồng, mức lương không được thấp hơn mức lương tối thiểu do Nhà nước quy định.',
           B: 'Trả theo năng suất lao động, chất lượng, hiệu quả công việc, do hai bên thỏa thuận.',
           C: 'Trả theo năng suất, chất lượng, hiệu quả công việc, mức lương không thể thấp hơn mức tối thiểu do Nhà nước quy định.',
-          D: 'Theo năng suất, chất lượng, hiệu quả công việc do hai bên thỏa thuận trong hợp đồng nhưng không được thấp hơn mức tối thiểu do Nhà nước quy định.'
+          D: 'Theo năng suất, chất lượng, hiệu quả công việc do hai bên thoả thuận trong hợp đồng nhưng không được thấp hơn mức tối thiểu do Nhà nước quy định.'
         },
         answer: 'D'
       },
@@ -1217,7 +1322,7 @@
           C: 'Được trả thêm ít nhất bằng 30% tiền lương tính theo đơn giá tiền lương hoặc tiền lương của công việc đang làm theo ban ngày.',
           D: 'Được trả thêm ít nhất bằng 40% tiền lương tính theo đơn giá tiền lương hoặc tiền lương của công việc đang làm theo ban ngày.'
         },
-        answer: 'C'
+        answer: 'A'
       },
       {
         id: 'B3-21',
@@ -1467,93 +1572,93 @@
           A: 'Loại bắt buộc áp dụng cho tất cả các doanh nghiệp sử dụng 10 lao động trở lên, loại không bắt buộc áp dụng cho các doanh nghiệp từ 10 lao động trở xuống.',
           B: 'Loại bắt buộc và loại không bắt buộc. Đối với loại bắt buộc thì người sử dụng lao động và người lao động đều phải đóng bảo hiểm.',
           C: 'Loại bắt buộc và loại không bắt buộc. Đối với loại không bắt buộc thì người lao động tự lo về bảo hiểm.',
-          D: 'Loại bắt buộc có 10 lao động trở lên thì người sử dụng lao động, người lao động phải đóng bảo hiểm; không bắt buộc có 10 lao động trở xuống thì bảo hiểm được tính vào lương, do người lao động tự đóng.'
+          D: 'Loại bắt buộc và loại không bắt buộc. Đối với loại không bắt buộc thì người sử dụng lao động tự lo về bảo hiểm.'
         },
         answer: 'B'
       },
 
-      // ================= BÀI 4: PHÁP LUẬT PHÒNG, CHỐNG THAM NHŨNG (15 câu) =================
+      // ----------------- BÀI 4: PHÁP LUẬT VỀ PHÒNG, CHỐNG THAM NHŨNG (15 câu) -----------------
       {
         id: 'B4-1',
         topic: 4,
         topicLabel: 'Bài 4: Phòng, chống tham nhũng',
         qNum: 'Câu 1',
-        question: 'Luật Phòng, chống tham nhũng năm 2018 có hiệu lực khi nào?',
+        question: 'Theo Luật Phòng, chống tham nhũng năm 2018, "Tham nhũng" được hiểu như thế nào?',
         options: {
-          A: 'Từ ngày 01 tháng 01 năm 2019.',
-          B: 'Từ ngày 01 tháng 7 năm 2019.',
-          C: 'Từ ngày 01 tháng 09 năm 2019.',
-          D: 'Từ ngày 01 tháng 12 năm 2019.'
+          A: 'Là hành vi của người có chức vụ, quyền hạn đã lợi dụng chức vụ, quyền hạn đó vì vụ lợi.',
+          B: 'Là hành vi của cán bộ, công chức, viên chức làm trái quy định của pháp luật nhằm chiếm đoạt tài sản công.',
+          C: 'Là hành vi đưa hoặc nhận hối lộ trong hoạt động quản lý nhà nước và kinh doanh.',
+          D: 'Là hành vi lạm quyền, cửa quyền gây phiền hà cho tổ chức, cá nhân.'
         },
-        answer: 'B'
+        answer: 'A'
       },
       {
         id: 'B4-2',
         topic: 4,
         topicLabel: 'Bài 4: Phòng, chống tham nhũng',
         qNum: 'Câu 2',
-        question: 'Theo quy định của Luật Phòng, chống tham nhũng năm 2018, tham nhũng được hiểu như thế nào?',
+        question: 'Theo Luật Phòng, chống tham nhũng năm 2018, "Vụ lợi" là gì?',
         options: {
-          A: 'Tham nhũng là hành vi của một cá nhân đã lợi dụng vị trí công tác của mình để vụ lợi.',
-          B: 'Tham nhũng là hành vi của người có chức vụ, quyền hạn đã lợi dụng chức vụ, quyền hạn đó vì vụ lợi.',
-          C: 'Tham nhũng là hành vi vi phạm chế độ công vụ để hưởng lợi bất chính.',
-          D: 'Tham nhũng là hành vi cửa quyền, hách dịch, đòi hỏi, gây khó khăn, phiền hà của người có chức vụ, quyền hạn trong khi thực hiện nhiệm vụ, công vụ.'
+          A: 'Là việc người có chức vụ, quyền hạn đã lợi dụng chức vụ, quyền hạn nhằm đạt được lợi ích vật chất hoặc lợi ích tinh thần không chính đáng cho bản thân hoặc cho người khác.',
+          B: 'Là việc người có chức vụ, quyền hạn nhận quà tặng vượt mức quy định.',
+          C: 'Là việc sử dụng tài sản công sai mục đích.',
+          D: 'Là việc ưu ái người thân trong tuyển dụng.'
         },
-        answer: 'B'
+        answer: 'A'
       },
       {
         id: 'B4-3',
         topic: 4,
         topicLabel: 'Bài 4: Phòng, chống tham nhũng',
         qNum: 'Câu 3',
-        question: 'Theo quy định của Luật Phòng, chống tham nhũng năm 2018, thế nào là vụ lợi?',
+        question: 'Hành vi nào sau đây là hành vi tham nhũng trong khu vực nhà nước theo Luật Phòng, chống tham nhũng năm 2018?',
         options: {
-          A: 'Vụ lợi là hành vi của người có chức vụ, quyền hạn đã lợi dụng chức vụ, quyền hạn đó để tham nhũng.',
-          B: 'Vụ lợi là việc công chức lợi dụng chức vụ, quyền hạn nhằm đạt được lợi ích vật chất hoặc lợi ích phi vật chất không chính đáng.',
-          C: 'Vụ lợi là việc người có chức vụ, quyền hạn đã lợi dụng chức vụ, quyền hạn nhằm đạt được lợi ích vật chất hoặc lợi ích phi vật chất không chính đáng.',
-          D: 'Vụ lợi là hành vi lợi dụng chức vụ, quyền hạn đó để tham nhũng.'
+          A: 'Tham ô tài sản; Nhận hối lộ.',
+          B: 'Lạm dụng chức vụ, quyền hạn chiếm đoạt tài sản; Lợi dụng chức vụ, quyền hạn trong khi thi hành nhiệm vụ, công vụ vì vụ lợi.',
+          C: 'Nhũng nhiễu vì vụ lợi; Đưa hối lộ, môi giới hối lộ để giải quyết công việc của cơ quan, tổ chức, đơn vị hoặc địa phương vì vụ lợi.',
+          D: 'Tất cả các hành vi trên.'
         },
-        answer: 'C'
+        answer: 'D'
       },
       {
         id: 'B4-4',
         topic: 4,
         topicLabel: 'Bài 4: Phòng, chống tham nhũng',
         qNum: 'Câu 4',
-        question: 'Chủ thể nào sau đây không được quy định là người có chức vụ, quyền hạn?',
+        question: 'Nhũng nhiễu vì vụ lợi được hiểu như thế nào theo Luật Phòng, chống tham nhũng năm 2018?',
         options: {
-          A: 'Cán bộ, công chức, viên chức.',
-          B: 'Sĩ quan, quân nhân chuyên nghiệp, công nhân, viên chức quốc phòng trong cơ quan, đơn vị thuộc Quân đội nhân dân.',
-          C: 'Người đại diện phần vốn Nhà nước tại doanh nghiệp.',
-          D: 'Người lao động trong cơ quan, đơn vị, doanh nghiệp.'
+          A: 'Là hành vi cửa quyền, hách dịch, gây khó khăn, phiền hà nhằm đòi hỏi tiền, tài sản hoặc lợi ích khác từ cơ quan, tổ chức, cá nhân.',
+          B: 'Là hành vi chậm trễ giải quyết hồ sơ do quá tải công việc.',
+          C: 'Là hành vi từ chối hồ sơ không hợp lệ theo đúng quy định.',
+          D: 'Là hành vi yêu cầu bổ sung giấy tờ theo quy định pháp luật.'
         },
-        answer: 'D'
+        answer: 'A'
       },
       {
         id: 'B4-5',
         topic: 4,
         topicLabel: 'Bài 4: Phòng, chống tham nhũng',
         qNum: 'Câu 5',
-        question: 'Theo quy định của Luật Phòng, chống tham nhũng năm 2018, hành vi nào sau đây không phải là hành vi tham nhũng?',
+        question: 'Cơ quan, tổ chức, đơn vị có trách nhiệm gì trong việc công khai, minh bạch hoạt động?',
         options: {
-          A: 'Tham ô tài sản.',
-          B: 'Nhận hối lộ; đưa hối lộ, môi giới hối lộ để giải quyết công việc của cơ quan, tổ chức, đơn vị hoặc địa phương vì vụ lợi.',
-          C: 'Lạm dụng chức vụ, quyền hạn chiếm đoạt tài sản.',
-          D: 'Không thực hiện kịp thời trách nhiệm giải trình.'
+          A: 'Công khai, minh bạch các thông tin theo quy định của pháp luật, trừ thông tin thuộc bí mật nhà nước, bí mật kinh doanh hoặc thông tin khác theo quy định.',
+          B: 'Chỉ công khai khi có yêu cầu của báo chí.',
+          C: 'Chỉ công khai báo cáo tài chính hằng năm.',
+          D: 'Không bắt buộc công khai nếu không có khiếu nại.'
         },
-        answer: 'D'
+        answer: 'A'
       },
       {
         id: 'B4-6',
         topic: 4,
         topicLabel: 'Bài 4: Phòng, chống tham nhũng',
         qNum: 'Câu 6',
-        question: 'Công dân có quyền gì trong công tác phòng, chống tham nhũng?',
+        question: 'Một trong các biện pháp phòng ngừa tham nhũng là:',
         options: {
-          A: 'Công dân chỉ có quyền phát hiện và báo tin về hành vi tham nhũng.',
-          B: 'Công dân chỉ có quyền giám sát việc thực hiện pháp luật về phòng, chống tham nhũng.',
-          C: 'Công dân chỉ có quyền phát hiện, kiến nghị với cơ quan Nhà nước hoàn thiện pháp luật về phòng, chống tham nhũng và giám sát việc thực hiện pháp luật về phòng, chống tham nhũng.',
-          D: 'Công dân có quyền phát hiện, phản ánh, tố cáo, tố giác, báo tin về hành vi tham nhũng và được bảo vệ, khen thưởng theo quy định của pháp luật; có quyền kiến nghị với cơ quan nhà nước hoàn thiện pháp luật về phòng, chống tham nhũng và giám sát việc thực hiện pháp luật về phòng, chống tham nhũng.'
+          A: 'Công khai, minh bạch về tổ chức và hoạt động của cơ quan, tổ chức, đơn vị.',
+          B: 'Định kỳ chuyển đổi vị trí công tác.',
+          C: 'Kiểm soát tài sản, thu nhập của người có chức vụ, quyền hạn.',
+          D: 'Tất cả các ý trên.'
         },
         answer: 'D'
       },
@@ -1562,40 +1667,40 @@
         topic: 4,
         topicLabel: 'Bài 4: Phòng, chống tham nhũng',
         qNum: 'Câu 7',
-        question: 'Theo quy định của Luật Phòng, chống tham nhũng năm 2018, khi phát hiện có dấu hiệu tham nhũng trong cơ quan, tổ chức, đơn vị thì cán bộ, công chức, viên chức phải báo cáo với ai?',
+        question: 'Mục đích của việc định kỳ chuyển đổi vị trí công tác là gì?',
         options: {
-          A: 'Báo cáo ngay cho cơ quan thanh tra.',
-          B: 'Báo cáo ngay với người đứng đầu cơ quan, tổ chức, đơn vị đó; trường hợp người đứng đầu cơ quan, tổ chức, đơn vị có liên quan đến hành vi tham nhũng thì phải báo cáo với người đứng đầu cơ quan, tổ chức, đơn vị có thẩm quyền quản lý cán bộ.',
-          C: 'Báo cáo ngay cho cơ quan cảnh sát điều tra.',
-          D: 'Báo cáo ngay cho lãnh đạo trực tiếp của mình.'
+          A: 'Nhằm phòng ngừa tham nhũng.',
+          B: 'Nhằm giảm biên chế hành chính.',
+          C: 'Nhằm thay đổi ngạch công chức.',
+          D: 'Nhằm cắt giảm phụ cấp chức vụ.'
         },
-        answer: 'B'
+        answer: 'A'
       },
       {
         id: 'B4-8',
         topic: 4,
         topicLabel: 'Bài 4: Phòng, chống tham nhũng',
         qNum: 'Câu 8',
-        question: 'Trong phòng chống tham nhũng, công tác kiểm tra của cơ quan, tổ chức, đơn vị bao gồm những hình thức nào?',
+        question: 'Người có chức vụ, quyền hạn không được làm gì liên quan đến việc tặng quà và nhận quà tặng?',
         options: {
-          A: 'Kiểm tra thường xuyên được tiến hành theo chương trình, kế hoạch và tập trung vào lĩnh vực, hoạt động dễ phát sinh tham nhũng.',
-          B: 'Chỉ kiểm tra đột xuất được tiến hành khi phát hiện có dấu hiệu tham nhũng.',
-          C: 'Kiểm tra thường xuyên được tiến hành theo chương trình, kế hoạch và tập trung vào lĩnh vực, hoạt động dễ phát sinh tham nhũng; kiểm tra đột xuất được tiến hành khi phát hiện có dấu hiệu tham nhũng.',
-          D: 'Kiểm tra thường xuyên và kiểm tra đột xuất.'
+          A: 'Nhận quà tặng dưới mọi hình thức của cơ quan, tổ chức, đơn vị, cá nhân có liên quan đến công việc do mình giải quyết hoặc thuộc phạm vi quản lý của mình (trừ trường hợp pháp luật cho phép).',
+          B: 'Nhận quà lưu niệm mang tính ngoại giao theo quy định.',
+          C: 'Từ chối nhận quà tặng không đúng quy định.',
+          D: 'Nộp lại quà tặng không đúng quy định cho cơ quan, đơn vị.'
         },
-        answer: 'C'
+        answer: 'A'
       },
       {
         id: 'B4-9',
         topic: 4,
         topicLabel: 'Bài 4: Phòng, chống tham nhũng',
         qNum: 'Câu 9',
-        question: 'Khi phát hiện có hành vi tham nhũng, người đứng đầu cơ quan quản lý Nhà nước phải làm gì?',
+        question: 'Xung đột lợi ích được hiểu như thế nào theo Luật Phòng, chống tham nhũng năm 2018?',
         options: {
-          A: 'Kịp thời xử lý theo thẩm quyền hoặc báo cho cơ quan có thẩm quyền xử lý theo quy định của pháp luật.',
-          B: 'Kịp thời xử lý theo thẩm quyền.',
-          C: 'Báo cho cơ quan có thẩm quyền xử lý theo quy định của pháp luật.',
-          D: 'Họp cơ quan và xử lý nội bộ.'
+          A: 'Là tình huống mà trong đó lợi ích của người có chức vụ, quyền hạn hoặc người thân thích của họ tác động hoặc có thể tác động đến việc thực hiện nhiệm vụ, công vụ.',
+          B: 'Là mâu thuẫn giữa hai cơ quan nhà nước về thẩm quyền.',
+          C: 'Là tranh chấp hợp đồng dân sự giữa cá nhân và doanh nghiệp.',
+          D: 'Là bất đồng quan điểm trong thảo luận chuyên môn.'
         },
         answer: 'A'
       },
@@ -1604,26 +1709,26 @@
         topic: 4,
         topicLabel: 'Bài 4: Phòng, chống tham nhũng',
         qNum: 'Câu 10',
-        question: 'Luật Phòng, chống tham nhũng năm 2018 quy định, việc xử lý tài sản tham nhũng như thế nào?',
+        question: 'Khi nhận biết có xung đột lợi ích, người có chức vụ, quyền hạn có trách nhiệm gì?',
         options: {
-          A: 'Tài sản tham nhũng phải được thu hồi theo quy định của pháp luật.',
-          B: 'Tài sản tham nhũng phải được trả lại cho chủ sở hữu, người quản lý hợp pháp theo quy định của pháp luật.',
-          C: 'Tài sản tham nhũng phải được tịch thu theo quy định của pháp luật.',
-          D: 'Tài sản tham nhũng phải được thu hồi, trả lại cho chủ sở hữu, người quản lý hợp pháp hoặc tịch thu theo quy định của pháp luật.'
+          A: 'Báo cáo người có thẩm quyền theo quy định.',
+          B: 'Im lặng và tiếp tục giải quyết công việc.',
+          C: 'Tự ý giao việc cho người thân thực hiện.',
+          D: 'Xóa bỏ hồ sơ liên quan.'
         },
-        answer: 'D'
+        answer: 'A'
       },
       {
         id: 'B4-11',
         topic: 4,
         topicLabel: 'Bài 4: Phòng, chống tham nhũng',
         qNum: 'Câu 11',
-        question: 'Theo quy định của Luật Phòng, chống tham nhũng năm 2018, người kê khai tài sản, thu nhập phải có nghĩa vụ gì?',
+        question: 'Người nào sau đây thuộc diện phải kê khai tài sản, thu nhập theo quy định của Luật Phòng, chống tham nhũng?',
         options: {
-          A: 'Người có nghĩa vụ kê khai phải kê khai tài sản, thu nhập và biến động về tài sản, thu nhập của mình.',
-          B: 'Người có nghĩa vụ kê khai phải kê khai tài sản, thu nhập và biến động về tài sản, thu nhập của mình, của vợ hoặc chồng.',
-          C: 'Người có nghĩa vụ kê khai phải kê khai tài sản, thu nhập và biến động về tài sản, thu nhập của mình, con chưa thành niên.',
-          D: 'Người có nghĩa vụ kê khai phải kê khai tài sản, thu nhập và biến động về tài sản, thu nhập của mình, của vợ hoặc chồng, con chưa thành niên.'
+          A: 'Cán bộ, công chức.',
+          B: 'Sĩ quan Công an nhân dân, sĩ quan Quân đội nhân dân, quân nhân chuyên nghiệp.',
+          C: 'Người giữ chức vụ lãnh đạo, quản lý từ Phó Trưởng phòng và tương đương trở lên trong đơn vị sự nghiệp công lập, doanh nghiệp nhà nước.',
+          D: 'Tất cả các trường hợp trên theo quy định của Luật.'
         },
         answer: 'D'
       },
@@ -1632,26 +1737,26 @@
         topic: 4,
         topicLabel: 'Bài 4: Phòng, chống tham nhũng',
         qNum: 'Câu 12',
-        question: 'Theo quy định của Luật Phòng, chống tham nhũng năm 2018, người đứng đầu, cấp phó của người đứng đầu cơ quan, tổ chức, đơn vị không được bố trí những người nào giữ chức vụ quản lý về tổ chức nhân sự, kế toán, làm thủ quỹ, thủ kho trong cơ quan, tổ chức, đơn vị hoặc giao dịch, mua bán hàng hóa, dịch vụ, ký kết hợp đồng cho cơ quan, tổ chức, đơn vị đó?',
+        question: 'Công dân có quyền gì trong phòng, chống tham nhũng?',
         options: {
-          A: 'Vợ hoặc chồng.',
-          B: 'Vợ hoặc chồng, bố, mẹ, con, anh, chị, em ruột.',
-          C: 'Bố, mẹ, con, anh, chị, em ruột.',
-          D: 'Bố, mẹ, con, anh, chị, em vợ.'
+          A: 'Được thông tin, phản ánh, tố cáo, tố giác, báo tin về hành vi tham nhũng.',
+          B: 'Được bảo vệ, khen thưởng theo quy định của pháp luật khi phản ánh, tố cáo, tố giác hành vi tham nhũng.',
+          C: 'Kiến nghị với cơ quan nhà nước hoàn thiện pháp luật về phòng, chống tham nhũng.',
+          D: 'Tất cả các quyền trên.'
         },
-        answer: 'B'
+        answer: 'D'
       },
       {
         id: 'B4-13',
         topic: 4,
         topicLabel: 'Bài 4: Phòng, chống tham nhũng',
         qNum: 'Câu 13',
-        question: 'Luật Phòng, chống tham nhũng năm 2018 quy định việc tặng quà của cơ quan, tổ chức, đơn vị, người có chức vụ, quyền hạn được hiểu như thế nào?',
+        question: 'Người tố cáo hành vi tham nhũng được pháp luật bảo vệ về mặt nào?',
         options: {
-          A: 'Cơ quan, tổ chức, đơn vị, người có chức vụ, quyền hạn không được sử dụng tài chính công, tài sản công làm quà tặng, trừ trường hợp tặng quà vì mục đích từ thiện, đối ngoại và trong trường hợp cần thiết khác theo quy định của pháp luật.',
-          B: 'Cơ quan, tổ chức, đơn vị, người có chức vụ, quyền hạn được sử dụng tài chính công, tài sản công làm quà tặng vì mục đích từ thiện và đối ngoại.',
-          C: 'Cơ quan, tổ chức, đơn vị, người có chức vụ, quyền hạn được sử dụng tài chính công, tài sản công làm quà tặng.',
-          D: 'Cơ quan, tổ chức, đơn vị, người có chức vụ, quyền hạn tuyệt đối không được sử dụng tài chính công, tài sản công làm quà tặng.'
+          A: 'Bảo vệ bí mật thông tin người tố cáo; bảo vệ vị trí công tác, việc làm, tính mạng, sức khỏe, tài sản, danh dự, nhân phẩm.',
+          B: 'Chỉ bảo vệ khi người tố cáo là cán bộ, công chức.',
+          C: 'Chỉ bảo vệ sau khi có bản án của Tòa án.',
+          D: 'Không được bảo vệ nếu tố cáo nặc danh.'
         },
         answer: 'A'
       },
@@ -1660,134 +1765,155 @@
         topic: 4,
         topicLabel: 'Bài 4: Phòng, chống tham nhũng',
         qNum: 'Câu 14',
-        question: 'Theo quy định của Luật Phòng, chống tham nhũng năm 2018, thời hạn định kỳ chuyển đổi vị trí công tác là bao nhiêu năm?',
+        question: 'Người có hành vi tham nhũng phải chịu trách nhiệm pháp lý nào?',
         options: {
-          A: 'Từ đủ 02 năm đến 05 năm theo đặc thù của từng ngành, lĩnh vực.',
-          B: 'Từ đủ 03 năm đến 06 năm theo đặc thù của từng ngành, lĩnh vực.',
-          C: 'Từ đủ 04 năm đến 07 năm theo đặc thù của từng ngành, lĩnh vực.',
-          D: 'Từ đủ 05 năm đến 08 năm theo đặc thù của từng ngành, lĩnh vực.'
+          A: 'Xử lý kỷ luật.',
+          B: 'Xử phạt vi phạm hành chính.',
+          C: 'Truy cứu trách nhiệm hình sự và bồi thường thiệt hại theo quy định của pháp luật.',
+          D: 'Tất cả các hình thức xử lý trên tùy theo tính chất, mức độ vi phạm.'
         },
-        answer: 'A'
+        answer: 'D'
       },
       {
         id: 'B4-15',
         topic: 4,
         topicLabel: 'Bài 4: Phòng, chống tham nhũng',
         qNum: 'Câu 15',
-        question: 'Tài sản, thu nhập phải kê khai bao gồm những gì?',
+        question: 'Tài sản tham nhũng bị thu hồi như thế nào theo quy định của pháp luật?',
         options: {
-          A: 'Quyền sử dụng đất, nhà ở, công trình xây dựng và tài sản khác gắn liền với đất, nhà ở, công trình xây dựng; kim khí quý, đá quý, tiền, giấy tờ có giá và động sản khác mà mỗi tài sản có giá trị từ 50.000.000 đồng trở lên.',
-          B: 'Chỉ kê khai quyền sử dụng đất, nhà ở, công trình xây dựng và tài sản khác gắn liền với đất, nhà ở, công trình xây dựng.',
-          C: 'Quyền sử dụng đất, nhà ở, công trình xây dựng và tài sản khác gắn liền với đất, nhà ở, công trình xây dựng; kim khí quý, đá quý, tiền, giấy tờ có giá và động sản khác mà mỗi tài sản có giá trị từ 50.000.000 đồng trở lên; tài sản, tài khoản ở nước ngoài; tổng thu nhập giữa 02 lần kê khai.',
-          D: 'Chỉ kê khai tài sản, tài khoản ở nước ngoài.'
+          A: 'Bị thu hồi, tịch thu trả lại cho chủ sở hữu, người quản lý hợp pháp hoặc sung quỹ nhà nước theo quy định.',
+          B: 'Được giữ lại cho cơ quan phát hiện sử dụng.',
+          C: 'Được chia cho người tham gia xác minh.',
+          D: 'Không thu hồi nếu đã tiêu xài hết.'
         },
-        answer: 'C'
+        answer: 'A'
       },
 
-      // ================= BÀI 5: PHÁP LUẬT BẢO VỆ QUYỀN LỢI NGƯỜI TIÊU DÙNG (7 câu) =================
+      // ----------------- BÀI 5: PHÁP LUẬT VỀ BẢO VỆ QUYỀN LỢI NGƯỜI TIÊU DÙNG (7 câu) -----------------
       {
         id: 'B5-1',
         topic: 5,
-        topicLabel: 'Bài 5: Bảo vệ quyền lợi NTD',
+        topicLabel: 'Bài 5: Bảo vệ quyền lợi người tiêu dùng',
         qNum: 'Câu 1',
-        question: 'Luật Bảo vệ quyền lợi người tiêu dùng 2023 đã được Quốc hội nước Cộng hòa Xã hội Chủ nghĩa Việt Nam khóa XV, kỳ họp thứ 5 thông qua ngày tháng năm nào?',
+        question: 'Theo Luật Bảo vệ quyền lợi người tiêu dùng, "Người tiêu dùng" là ai?',
         options: {
-          A: 'Ngày 20/06/2023.',
-          B: 'Ngày 01/07/2024.',
-          C: 'Ngày 20/07/2023.',
-          D: 'Ngày 20/08/2013.'
+          A: 'Là người mua, sử dụng hàng hóa, dịch vụ cho mục đích tiêu dùng, sinh hoạt của cá nhân, gia đình, tổ chức.',
+          B: 'Là mọi tổ chức, cá nhân tham gia mua bán hàng hóa trên thị trường.',
+          C: 'Là thương nhân sản xuất và phân phối hàng hóa.',
+          D: 'Là người kinh doanh dịch vụ thương mại.'
         },
         answer: 'A'
       },
       {
         id: 'B5-2',
         topic: 5,
-        topicLabel: 'Bài 5: Bảo vệ quyền lợi NTD',
+        topicLabel: 'Bài 5: Bảo vệ quyền lợi người tiêu dùng',
         qNum: 'Câu 2',
-        question: 'Theo Luật Bảo vệ quyền lợi người tiêu dùng 2023, nguyên tắc bảo vệ quyền lợi người tiêu dùng được quy định bao gồm:',
+        question: 'Bảo vệ quyền lợi người tiêu dùng là trách nhiệm chung của:',
         options: {
-          A: 'Bảo vệ quyền lợi người tiêu dùng là trách nhiệm của Nhà nước, tổ chức, cá nhân và toàn xã hội.',
-          B: 'Quyền, lợi ích hợp pháp của người tiêu dùng được công nhận, tôn trọng, bảo đảm và bảo vệ theo quy định của pháp luật.',
-          C: 'Bảo vệ quyền lợi người tiêu dùng phải được chủ động thực hiện kịp thời, công bằng, minh bạch, đúng pháp luật.',
-          D: 'Cả A, B và C đều đúng.'
+          A: 'Nhà nước và toàn xã hội.',
+          B: 'Chỉ riêng Hội Bảo vệ quyền lợi người tiêu dùng.',
+          C: 'Chỉ riêng cơ quan quản lý thị trường.',
+          D: 'Chỉ riêng doanh nghiệp sản xuất.'
         },
-        answer: 'D'
+        answer: 'A'
       },
       {
         id: 'B5-3',
         topic: 5,
-        topicLabel: 'Bài 5: Bảo vệ quyền lợi NTD',
+        topicLabel: 'Bài 5: Bảo vệ quyền lợi người tiêu dùng',
         qNum: 'Câu 3',
-        question: 'Theo Luật Bảo vệ quyền lợi người tiêu dùng 2023, người tiêu dùng là những ai?',
+        question: 'Người tiêu dùng có quyền nào sau đây?',
         options: {
-          A: 'Là người mua sử dụng hàng hóa, dịch vụ cho mục đích tiêu dùng, sinh hoạt của cá nhân.',
-          B: 'Là người mua sử dụng hàng hóa, dịch vụ cho mục đích tiêu dùng, sinh hoạt của gia đình.',
-          C: 'Người tiêu dùng là người mua, sử dụng sản phẩm, hàng hóa, dịch vụ cho mục đích tiêu dùng, sinh hoạt của cá nhân, gia đình, cơ quan, tổ chức và không vì mục đích thương mại.',
-          D: 'Là người mua sử dụng hàng hóa, dịch vụ cho mục đích tiêu dùng, sinh hoạt của tổ chức.'
+          A: 'Được bảo đảm an toàn tính mạng, sức khỏe, tài sản, quyền, lợi ích hợp pháp khác khi tham gia giao dịch, sử dụng hàng hóa, dịch vụ.',
+          B: 'Được cung cấp thông tin chính xác, đầy đủ về tổ chức, cá nhân kinh doanh hàng hóa, dịch vụ; nội dung giao dịch; nguồn gốc, xuất xứ hàng hóa.',
+          C: 'Lựa chọn hàng hóa, dịch vụ, tổ chức, cá nhân kinh doanh hàng hóa, dịch vụ theo nhu cầu, điều kiện thực tế của mình; quyết định tham gia hoặc không tham gia giao dịch.',
+          D: 'Tất cả các quyền trên.'
         },
-        answer: 'C'
+        answer: 'D'
       },
       {
         id: 'B5-4',
         topic: 5,
-        topicLabel: 'Bài 5: Bảo vệ quyền lợi NTD',
+        topicLabel: 'Bài 5: Bảo vệ quyền lợi người tiêu dùng',
         qNum: 'Câu 4',
-        question: 'Theo Luật Bảo vệ quyền lợi người tiêu dùng năm 2023, quyền của người tiêu dùng được quy định như thế nào?',
+        question: 'Người tiêu dùng có nghĩa vụ nào sau đây?',
         options: {
-          A: 'Được bảo đảm an toàn tính mạng, sức khỏe, danh dự, nhân phẩm, uy tín, tài sản, bảo vệ thông tin, quyền, lợi ích hợp pháp khác khi tham gia giao dịch, sử dụng sản phẩm, hàng hóa, dịch vụ do tổ chức, cá nhân kinh doanh cung cấp.',
-          B: 'Được cung cấp hóa đơn, chứng từ, tài liệu liên quan đến giao dịch; thông tin kịp thời, chính xác, đầy đủ về sản phẩm, hàng hóa, dịch vụ, nội dung giao dịch, nguồn gốc, xuất xứ sản phẩm, hàng hóa, dịch vụ và về tổ chức, cá nhân kinh doanh.',
-          C: 'Lựa chọn sản phẩm, hàng hóa, dịch vụ, tổ chức, cá nhân kinh doanh theo nhu cầu, điều kiện thực tế của mình; quyết định tham gia hoặc không tham gia giao dịch; thỏa thuận các nội dung giao dịch với tổ chức, cá nhân kinh doanh; được cung cấp sản phẩm, hàng hóa, dịch vụ đúng với nội dung đã giao kết.',
-          D: 'Cả A, B và C đều đúng.'
+          A: 'Kiểm tra hàng hóa trước khi nhận; lựa chọn tiêu dùng hàng hóa, dịch vụ có nguồn gốc, xuất xứ rõ ràng, không trái pháp luật, không trái đạo đức xã hội.',
+          B: 'Thanh toán đầy đủ theo thỏa thuận khi mua hàng hóa, dịch vụ.',
+          C: 'Cung cấp thông tin chính xác, đầy đủ khi tham gia giao dịch và khiếu nại, khởi kiện.',
+          D: 'Tất cả các nghĩa vụ trên.'
         },
         answer: 'D'
       },
       {
         id: 'B5-5',
         topic: 5,
-        topicLabel: 'Bài 5: Bảo vệ quyền lợi NTD',
+        topicLabel: 'Bài 5: Bảo vệ quyền lợi người tiêu dùng',
         qNum: 'Câu 5',
-        question: 'Theo quy định của Luật Bảo vệ quyền lợi người tiêu dùng năm 2023, người tiêu dùng có nghĩa vụ gì?',
+        question: 'Hành vi nào sau đây bị nghiêm cấm trong bảo vệ quyền lợi người tiêu dùng?',
         options: {
-          A: 'Kiểm tra sản phẩm, hàng hóa trước khi nhận theo quy định của pháp luật; lựa chọn tiêu dùng sản phẩm, hàng hóa có nguồn gốc, xuất xứ rõ ràng.',
-          B: 'Tiêu dùng không vi phạm pháp luật, không trái với thuần phong mỹ tục và đạo đức xã hội, không xâm phạm đến lợi ích quốc gia, dân tộc, lợi ích công cộng, không gây nguy hại đến tính mạng, sức khỏe, tài sản của mình và của người khác.',
-          C: 'Chịu trách nhiệm về việc cung cấp không chính xác hoặc không đầy đủ về thông tin liên quan đến giao dịch giữa người tiêu dùng và tổ chức, cá nhân kinh doanh theo quy định của pháp luật.',
-          D: 'Cả A, B và C đều đúng.'
+          A: 'Tổ chức, cá nhân kinh doanh hàng hóa, dịch vụ lừa dối hoặc gây nhầm lẫn cho người tiêu dùng thông qua hoạt động quảng cáo hoặc che giấu, cung cấp thông tin không đầy đủ, sai lệch, không chính xác.',
+          B: 'Ép buộc người tiêu dùng sử dụng hàng hóa, dịch vụ trái với ý muốn.',
+          C: 'Cản trở người tiêu dùng kiểm tra hàng hóa theo quy định.',
+          D: 'Tất cả các hành vi trên.'
         },
         answer: 'D'
       },
       {
         id: 'B5-6',
         topic: 5,
-        topicLabel: 'Bài 5: Bảo vệ quyền lợi NTD',
+        topicLabel: 'Bài 5: Bảo vệ quyền lợi người tiêu dùng',
         qNum: 'Câu 6',
-        question: 'Khi giao dịch, sử dụng hàng hóa, dịch vụ, người tiêu dùng được quyền cung cấp những thông tin nào?',
+        question: 'Các phương thức giải quyết tranh chấp giữa người tiêu dùng và tổ chức, cá nhân kinh doanh hàng hóa, dịch vụ gồm:',
         options: {
-          A: 'Được cung cấp thông tin chính xác, đầy đủ về tổ chức, cá nhân kinh doanh hàng hóa, dịch vụ.',
-          B: 'Được quyền cung cấp nội dung giao dịch hàng hóa, dịch vụ; nguồn gốc, xuất xứ hàng hóa.',
-          C: 'Câu A, B đều đúng.',
-          D: 'Câu A, B đều sai.'
+          A: 'Thương lượng.',
+          B: 'Hòa giải.',
+          C: 'Trọng tài và Tòa án.',
+          D: 'Cả A, B và C.'
         },
-        answer: 'C'
+        answer: 'D'
       },
       {
         id: 'B5-7',
         topic: 5,
-        topicLabel: 'Bài 5: Bảo vệ quyền lợi NTD',
+        topicLabel: 'Bài 5: Bảo vệ quyền lợi người tiêu dùng',
         qNum: 'Câu 7',
-        question: 'Luật Bảo vệ quyền lợi người tiêu dùng quy định về trách nhiệm của tổ chức, cá nhân kinh doanh với người tiêu dùng trong giao dịch trên không gian mạng:',
+        question: 'Tổ chức, cá nhân kinh doanh hàng hóa, dịch vụ có trách nhiệm bồi thường thiệt hại khi nào?',
         options: {
-          A: 'Xây dựng, công bố công khai quy chế hoạt động của nền tảng số trung gian cho người tiêu dùng, trong đó phân định rõ trách nhiệm của các bên tham gia giao dịch.',
-          B: 'Cung cấp thông tin về tổ chức, cá nhân kinh doanh hoạt động trên nền tảng số trung gian khi người tiêu dùng giao dịch với tổ chức, cá nhân kinh doanh đó có yêu cầu.',
-          C: 'Không cho phép người tiêu dùng phản hồi, đánh giá về tổ chức, cá nhân kinh doanh, sản phẩm, hàng hóa, dịch vụ do tổ chức, cá nhân kinh doanh bán.',
-          D: 'Cả A và B đều đúng.'
+          A: 'Khi hàng hóa, dịch vụ có khuyết tật gây thiệt hại đến tính mạng, sức khỏe, tài sản của người tiêu dùng, kể cả khi tổ chức, cá nhân đó không có lỗi (trừ trường hợp luật định khác).',
+          B: 'Chỉ khi người tiêu dùng chứng minh được lỗi cố ý của người bán.',
+          C: 'Chỉ khi giá trị thiệt hại trên 10 triệu đồng.',
+          D: 'Không phải bồi thường nếu đã ghi miễn trừ trách nhiệm trên hóa đơn.'
         },
-        answer: 'D'
+        answer: 'A'
       }
     ];
 
+    const TOPICS = [
+      { id: 'all', name: 'Tất cả (88)', shortName: 'Tất cả' },
+      { id: 1, name: 'Bài 1: Nhà nước & PL (15)', shortName: 'Bài 1: Nhà nước & PL' },
+      { id: 2, name: 'Bài 2: Hiến pháp (15)', shortName: 'Bài 2: Hiến pháp' },
+      { id: 3, name: 'Bài 3: Luật Lao động (38)', shortName: 'Bài 3: Luật Lao động' },
+      { id: 4, name: 'Bài 4: PCTN (15)', shortName: 'Bài 4: PCTN' },
+      { id: 5, name: 'Bài 5: Bảo vệ NTD (7)', shortName: 'Bài 5: Bảo vệ NTD' }
+    ];
+
+    // =========================================================================
+    // TRẠNG THÁI ỨNG DỤNG & HÀM XÁO TRỘN (RANDOM CÂU HỎI + RANDOM ĐÁP ÁN)
+    // =========================================================================
+    const state = {
+      mode: 'review', // 'review' | 'quiz'
+      selectedTopic: 'all',
+      searchQuery: '',
+      userAnswers: {}, // { [questionId]: originalOptionKey }
+      darkMode: false,
+      quizQuestionOrder: [], // Danh sách questionId đã xáo trộn cho chế độ Luyện thi
+      quizOptionOrders: {} // { [questionId]: ['C', 'A', 'D', 'B'] }
+    };
+
     const LETTERS = ['A', 'B', 'C', 'D'];
 
-    // Hàm trộn mảng Fisher-Yates (không làm biến đổi mảng gốc)
     function shuffleArray(arr) {
       const copy = arr.slice();
       for (let i = copy.length - 1; i > 0; i--) {
@@ -1797,145 +1923,90 @@
       return copy;
     }
 
-    // Tạo bản trình bày câu hỏi: ở chế độ luyện thi thì trộn cả thứ tự câu và thứ tự 4 đáp án,
-    // đồng thời gắn cờ isCorrect theo nội dung đáp án đúng gốc.
-    function buildQuizSessionQuestions(baseList) {
-      const shuffledQuestions = shuffleArray(baseList);
-      return shuffledQuestions.map(q => {
-        const correctOriginalText = q.options[q.answer];
-        const rawEntries = LETTERS.map(origKey => ({
-          text: q.options[origKey],
-          isCorrect: q.options[origKey] === correctOriginalText
-        }));
-        const shuffledEntries = shuffleArray(rawEntries);
-        const mappedOptions = shuffledEntries.map((entry, idx) => ({
-          letter: LETTERS[idx],
-          text: entry.text,
-          isCorrect: entry.isCorrect
-        }));
-        return {
-          ...q,
-          shuffledOptions: mappedOptions
-        };
+    // Tạo thứ tự câu hỏi và thứ tự đáp án ngẫu nhiên cho chế độ Luyện thi
+    function randomizeQuiz(targetIds = null) {
+      const ids = targetIds || QUESTIONS.map(q => q.id);
+      state.quizQuestionOrder = shuffleArray(ids);
+      const nextOptionOrders = {};
+      QUESTIONS.forEach(q => {
+        nextOptionOrders[q.id] = shuffleArray(LETTERS);
       });
+      state.quizOptionOrders = nextOptionOrders;
     }
 
-    const state = {
-      mode: 'review', // 'review' | 'quiz'
-      selectedTopic: 'all',
-      searchQuery: '',
-      userAnswers: {}, // { [questionId]: 'A' | 'B' | 'C' | 'D' }
-      quizSession: []
-    };
-
-    const questionsContainer = document.getElementById('questionsContainer');
-    const topicTabsContainer = document.getElementById('topicTabs');
-    const searchInput = document.getElementById('searchInput');
-    const clearSearchBtn = document.getElementById('clearSearchBtn');
-    const modeReviewBtn = document.getElementById('modeReviewBtn');
-    const modeQuizBtn = document.getElementById('modeQuizBtn');
-    const quizStatsBar = document.getElementById('quizStatsBar');
-    const statAnswered = document.getElementById('statAnswered');
-    const statCorrect = document.getElementById('statCorrect');
-    const statWrong = document.getElementById('statWrong');
-    const progressBar = document.getElementById('progressBar');
-    const shuffleQuizBtn = document.getElementById('shuffleQuizBtn');
-    const resetQuizBtn = document.getElementById('resetQuizBtn');
-    const resultCountText = document.getElementById('resultCountText');
-    const emptyState = document.getElementById('emptyState');
-    const resetFilterBtn = document.getElementById('resetFilterBtn');
-    const themeToggleBtn = document.getElementById('themeToggleBtn');
-    const themeLabel = document.getElementById('themeLabel');
-
-    function syncThemeLabel() {
-      const isDark = document.documentElement.classList.contains('dark');
-      themeLabel.textContent = isDark ? 'Giao diện Sáng' : 'Giao diện Tối';
-    }
-
-    function initTheme() {
-      const savedTheme = localStorage.getItem('law_quiz_theme');
-      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-        document.documentElement.classList.add('dark');
+    function applyTheme() {
+      const htmlEl = document.documentElement;
+      const labelEl = document.getElementById('themeLabel');
+      if (state.darkMode) {
+        htmlEl.classList.add('dark');
+        labelEl.textContent = 'Giao diện Sáng';
       } else {
-        document.documentElement.classList.remove('dark');
+        htmlEl.classList.remove('dark');
+        labelEl.textContent = 'Giao diện Tối';
       }
-      syncThemeLabel();
-    }
-
-    themeToggleBtn.addEventListener('click', () => {
-      document.documentElement.classList.toggle('dark');
-      localStorage.setItem('law_quiz_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
-      syncThemeLabel();
-    });
-
-    function renderTopicTabs() {
-      topicTabsContainer.innerHTML = TOPICS.map(t => {
-        const isActive = state.selectedTopic === t.id;
-        return `<button type="button" data-topic="${t.id}" class="topic-tab ${isActive ? 'active' : ''}">${t.name}</button>`;
-      }).join('');
-
-      document.querySelectorAll('.topic-tab').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const val = btn.getAttribute('data-topic');
-          state.selectedTopic = val === 'all' ? 'all' : Number(val);
-          if (state.mode === 'quiz') {
-            startNewQuizSession();
-          } else {
-            renderTopicTabs();
-            renderQuestions();
-          }
-        });
-      });
-    }
-
-    function getSourceListForCurrentMode() {
-      if (state.mode === 'quiz') {
-        return state.quizSession;
-      }
-      return QUESTIONS.map(q => ({
-        ...q,
-        shuffledOptions: LETTERS.map(letter => ({
-          letter,
-          text: q.options[letter],
-          isCorrect: letter === q.answer
-        }))
-      }));
     }
 
     function getFilteredQuestions() {
-      const keyword = state.searchQuery.trim().toLowerCase();
-      const source = getSourceListForCurrentMode();
-      return source.filter(item => {
-        const matchTopic = state.selectedTopic === 'all' || item.topic === state.selectedTopic;
-        if (!matchTopic) return false;
-        if (!keyword) return true;
+      const q = state.searchQuery.trim().toLowerCase();
 
-        const inQuestion = item.question.toLowerCase().includes(keyword) || item.qNum.toLowerCase().includes(keyword);
-        const inOptions = item.shuffledOptions.some(opt => opt.text.toLowerCase().includes(keyword));
+      const matched = QUESTIONS.filter(item => {
+        const topicMatch = state.selectedTopic === 'all' || item.topic === Number(state.selectedTopic);
+        if (!topicMatch) return false;
+
+        if (!q) return true;
+        const inQuestion = item.question.toLowerCase().includes(q) || item.qNum.toLowerCase().includes(q);
+        const inOptions = Object.values(item.options).some(opt => opt.toLowerCase().includes(q));
         return inQuestion || inOptions;
+      });
+
+      if (state.mode === 'quiz') {
+        const rankMap = new Map();
+        state.quizQuestionOrder.forEach((id, idx) => rankMap.set(id, idx));
+        return matched.slice().sort((a, b) => (rankMap.get(a.id) ?? 0) - (rankMap.get(b.id) ?? 0));
+      }
+
+      return matched;
+    }
+
+    function renderTopicTabs() {
+      const tabsEl = document.getElementById('topicTabs');
+      tabsEl.innerHTML = '';
+
+      TOPICS.forEach(t => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActive = String(state.selectedTopic) === String(t.id);
+        btn.className = `topic-tab${isActive ? ' active' : ''}`;
+        btn.textContent = t.name;
+        btn.addEventListener('click', () => {
+          state.selectedTopic = t.id;
+          if (state.mode === 'quiz') {
+            randomizeQuiz();
+          }
+          renderAll();
+        });
+        tabsEl.appendChild(btn);
       });
     }
 
-    function startNewQuizSession() {
-      state.userAnswers = {};
-      state.quizSession = buildQuizSessionQuestions(QUESTIONS);
-      renderTopicTabs();
-      renderQuestions();
-    }
+    function renderQuizStats(filteredList) {
+      const statsBar = document.getElementById('quizStatsBar');
+      if (state.mode !== 'quiz') {
+        statsBar.classList.add('hidden');
+        return;
+      }
 
-    function updateQuizStats(filteredList) {
-      const total = filteredList.length;
+      statsBar.classList.remove('hidden');
+
       let answered = 0;
       let correct = 0;
       let wrong = 0;
 
-      filteredList.forEach(q => {
-        const userLetter = state.userAnswers[q.id];
-        if (userLetter) {
+      filteredList.forEach(item => {
+        const chosen = state.userAnswers[item.id];
+        if (chosen) {
           answered++;
-          const chosenOpt = q.shuffledOptions.find(o => o.letter === userLetter);
-          if (chosenOpt && chosenOpt.isCorrect) {
+          if (chosen === item.answer) {
             correct++;
           } else {
             wrong++;
@@ -1943,161 +2014,210 @@
         }
       });
 
-      statAnswered.textContent = `${answered}/${total}`;
-      statCorrect.textContent = correct;
-      statWrong.textContent = wrong;
+      const total = filteredList.length;
       const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
-      progressBar.style.width = `${pct}%`;
+
+      document.getElementById('statAnswered').textContent = `${answered}/${total}`;
+      document.getElementById('statCorrect').textContent = String(correct);
+      document.getElementById('statWrong').textContent = String(wrong);
+      document.getElementById('progressBar').style.width = `${pct}%`;
     }
 
     function renderQuestions() {
-      const filtered = getFilteredQuestions();
-      resultCountText.textContent = `Đang hiển thị ${filtered.length} câu hỏi`;
+      const container = document.getElementById('questionsContainer');
+      const emptyState = document.getElementById('emptyState');
+      const countText = document.getElementById('resultCountText');
 
-      if (state.mode === 'quiz') {
-        updateQuizStats(filtered);
-      }
+      const list = getFilteredQuestions();
+      renderQuizStats(list);
 
-      if (filtered.length === 0) {
-        questionsContainer.innerHTML = '';
+      const modeLabel = state.mode === 'review' ? 'Ôn tập' : 'Luyện thi (đã random câu hỏi & đáp án)';
+      countText.textContent = `Hiển thị ${list.length} câu hỏi • Chế độ: ${modeLabel}`;
+
+      container.innerHTML = '';
+
+      if (list.length === 0) {
         emptyState.classList.remove('hidden');
         return;
       }
-
       emptyState.classList.add('hidden');
-      const isReview = state.mode === 'review';
 
-      questionsContainer.innerHTML = filtered.map((q, index) => {
-        const userChoice = state.userAnswers[q.id];
+      list.forEach((item, idx) => {
+        const card = document.createElement('article');
+        card.className = 'q-card';
 
-        const optionsHtml = q.shuffledOptions.map(opt => {
-          const isUserSelected = userChoice === opt.letter;
-          let extraClass = '';
-          let tagHtml = '';
+        const header = document.createElement('div');
+        header.className = 'q-header';
 
-          if (isReview) {
-            if (opt.isCorrect) {
-              extraClass = 'correct';
-              tagHtml = `<span class="opt-tag">✓ Đúng</span>`;
+        const badge = document.createElement('span');
+        badge.className = 'q-badge';
+        badge.textContent = item.topicLabel;
+
+        const indexTag = document.createElement('span');
+        indexTag.className = 'q-index';
+        indexTag.textContent = `#${idx + 1}`;
+
+        header.appendChild(badge);
+        header.appendChild(indexTag);
+
+        const title = document.createElement('h2');
+        title.className = 'q-title';
+
+        const qNumSpan = document.createElement('span');
+        qNumSpan.className = 'q-num';
+        qNumSpan.textContent = `${item.qNum}:`;
+
+        title.appendChild(qNumSpan);
+        title.appendChild(document.createTextNode(` ${item.question}`));
+
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options-list';
+
+        // Trong chế độ Luyện thi, xáo trộn thứ tự nội dung đáp án nhưng hiển thị nhãn A, B, C, D theo vị trí
+        const optionKeysInDisplayOrder =
+          state.mode === 'quiz'
+            ? (state.quizOptionOrders[item.id] || LETTERS)
+            : LETTERS;
+
+        const chosenOriginalKey = state.userAnswers[item.id] || null;
+
+        optionKeysInDisplayOrder.forEach((originalKey, displayIdx) => {
+          const displayLetter = LETTERS[displayIdx];
+          const optionText = item.options[originalKey];
+          const isCorrectOption = originalKey === item.answer;
+          const isChosenOption = originalKey === chosenOriginalKey;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn';
+
+          const letterSpan = document.createElement('span');
+          letterSpan.className = 'opt-letter';
+          letterSpan.textContent = displayLetter;
+
+          const textSpan = document.createElement('span');
+          textSpan.className = 'opt-text';
+          textSpan.textContent = optionText;
+
+          const tagSpan = document.createElement('span');
+          tagSpan.className = 'opt-tag';
+
+          if (state.mode === 'review') {
+            btn.disabled = true;
+            if (isCorrectOption) {
+              btn.classList.add('correct');
+              tagSpan.textContent = 'Đáp án đúng';
             } else {
-              extraClass = 'dimmed';
+              btn.classList.add('dimmed');
             }
           } else {
-            extraClass = 'interactive';
-            if (userChoice) {
-              if (opt.isCorrect) {
-                extraClass = 'correct';
-                tagHtml = `<span class="opt-tag">✓ Đúng</span>`;
-              } else if (isUserSelected && !opt.isCorrect) {
-                extraClass = 'wrong';
-                tagHtml = `<span class="opt-tag">✕ Bạn chọn</span>`;
+            // Chế độ Luyện thi
+            if (!chosenOriginalKey) {
+              btn.classList.add('interactive');
+              btn.addEventListener('click', () => {
+                state.userAnswers[item.id] = originalKey;
+                renderQuestions();
+              });
+            } else {
+              btn.disabled = true;
+              if (isCorrectOption) {
+                btn.classList.add('correct');
+                tagSpan.textContent = 'Đáp án đúng';
+              } else if (isChosenOption) {
+                btn.classList.add('wrong');
+                tagSpan.textContent = 'Bạn chọn sai';
               } else {
-                extraClass = 'dimmed';
+                btn.classList.add('dimmed');
               }
             }
           }
 
-          return `
-            <button
-              type="button"
-              data-qid="${q.id}"
-              data-opt="${opt.letter}"
-              ${isReview ? 'disabled' : ''}
-              class="opt-btn ${extraClass}"
-            >
-              <span class="opt-letter">${opt.letter}</span>
-              <span class="opt-text">${opt.text}</span>
-              ${tagHtml}
-            </button>
-          `;
-        }).join('');
+          btn.appendChild(letterSpan);
+          btn.appendChild(textSpan);
+          if (tagSpan.textContent) {
+            btn.appendChild(tagSpan);
+          }
 
-        return `
-          <article class="q-card">
-            <div class="q-header">
-              <span class="q-badge">${q.topicLabel}</span>
-              <span class="q-index">#${index + 1}</span>
-            </div>
-            <h2 class="q-title">
-              <span class="q-num">${q.qNum}:</span>${q.question}
-            </h2>
-            <div class="options-list">
-              ${optionsHtml}
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      if (!isReview) {
-        document.querySelectorAll('.opt-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const qId = btn.getAttribute('data-qid');
-            const optLetter = btn.getAttribute('data-opt');
-            state.userAnswers[qId] = optLetter;
-            renderQuestions();
-          });
+          optionsDiv.appendChild(btn);
         });
-      }
+
+        card.appendChild(header);
+        card.appendChild(title);
+        card.appendChild(optionsDiv);
+        container.appendChild(card);
+      });
     }
 
-    function setMode(newMode) {
-      state.mode = newMode;
-      if (newMode === 'review') {
-        modeReviewBtn.classList.add('active');
-        modeQuizBtn.classList.remove('active');
-        quizStatsBar.classList.add('hidden');
-        renderQuestions();
-      } else {
-        modeQuizBtn.classList.add('active');
-        modeReviewBtn.classList.remove('active');
-        quizStatsBar.classList.remove('hidden');
-        startNewQuizSession();
-      }
-    }
-
-    modeReviewBtn.addEventListener('click', () => setMode('review'));
-    modeQuizBtn.addEventListener('click', () => setMode('quiz'));
-
-    shuffleQuizBtn.addEventListener('click', () => {
-      startNewQuizSession();
-    });
-
-    resetQuizBtn.addEventListener('click', () => {
-      state.userAnswers = {};
+    function renderAll() {
+      renderTopicTabs();
       renderQuestions();
+    }
+
+    // Khởi tạo sự kiện điều khiển
+    document.getElementById('modeReviewBtn').addEventListener('click', () => {
+      state.mode = 'review';
+      document.getElementById('modeReviewBtn').classList.add('active');
+      document.getElementById('modeQuizBtn').classList.remove('active');
+      renderAll();
     });
 
-    searchInput.addEventListener('input', (e) => {
+    document.getElementById('modeQuizBtn').addEventListener('click', () => {
+      state.mode = 'quiz';
+      document.getElementById('modeQuizBtn').classList.add('active');
+      document.getElementById('modeReviewBtn').classList.remove('active');
+      randomizeQuiz();
+      renderAll();
+    });
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      state.darkMode = !state.darkMode;
+      applyTheme();
+    });
+
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+    searchInput.addEventListener('input', e => {
       state.searchQuery = e.target.value;
       clearSearchBtn.classList.toggle('hidden', state.searchQuery.length === 0);
       renderQuestions();
     });
 
     clearSearchBtn.addEventListener('click', () => {
-      state.searchQuery = '';
       searchInput.value = '';
+      state.searchQuery = '';
       clearSearchBtn.classList.add('hidden');
       renderQuestions();
     });
 
-    resetFilterBtn.addEventListener('click', () => {
+    document.getElementById('shuffleQuizBtn').addEventListener('click', () => {
+      state.userAnswers = {};
+      randomizeQuiz();
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('resetQuizBtn').addEventListener('click', () => {
+      state.userAnswers = {};
+      randomizeQuiz();
+      renderQuestions();
+    });
+
+    document.getElementById('resetFilterBtn').addEventListener('click', () => {
       state.selectedTopic = 'all';
       state.searchQuery = '';
       searchInput.value = '';
       clearSearchBtn.classList.add('hidden');
       if (state.mode === 'quiz') {
-        startNewQuizSession();
-      } else {
-        renderTopicTabs();
-        renderQuestions();
+        randomizeQuiz();
       }
+      renderAll();
     });
 
-    window.addEventListener('DOMContentLoaded', () => {
-      initTheme();
-      renderTopicTabs();
-      renderQuestions();
-    });
+    // Chạy khởi tạo khi tải trang
+    randomizeQuiz();
+    applyTheme();
+    renderAll();
   </script>
 </body>
 </html>
