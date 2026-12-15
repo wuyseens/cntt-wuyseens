@@ -4,391 +4,1668 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trắc Nghiệm SQL Server</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              red: '#dc2626',
-              darkRed: '#991b1b',
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <title>Ôn Tập Trắc Nghiệm SQL Server</title>
   <style>
-    /* Tùy chỉnh thanh cuộn ngang cho hàng chip bộ lọc */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+    /* =====================================================================
+       BẢNG MÀU & GIAO DIỆN SÁNG / TỐI (LIGHT & DARK MODE)
+       ===================================================================== */
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #edf2f7;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #dbe4ee;
+      --primary: #0369a1;
+      --primary-hover: #075985;
+      --primary-soft: #e0f2fe;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #047857;
+      --danger-bg: #fff1f2;
+      --danger-border: #f43f5e;
+      --danger-text: #be123c;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #b45309;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+
+    html.dark {
+      --bg: #070d16;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #243247;
+      --primary: #38bdf8;
+      --primary-hover: #7dd3fc;
+      --primary-soft: rgba(56, 189, 248, 0.16);
+      --success-bg: rgba(16, 185, 129, 0.15);
+      --success-border: #10b981;
+      --success-text: #34d399;
+      --danger-bg: rgba(244, 63, 94, 0.15);
+      --danger-border: #f43f5e;
+      --danger-text: #fb7185;
+      --warn-bg: rgba(245, 158, 11, 0.15);
+      --warn-border: #f59e0b;
+      --warn-text: #fbbf24;
     }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     html {
+      overflow-x: clip;
       scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      overflow-x: clip;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY HEADER)
+       ===================================================================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(3, 105, 161, 0.06);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .container {
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 12px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+    }
+
+    .header-inner {
+      padding: 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .header-inner {
+        padding: 14px 0;
+        gap: 10px;
+      }
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(3, 105, 161, 0.25);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    @media (min-width: 640px) {
+      .brand h1 {
+        font-size: 18px;
+      }
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 640px) {
+      .controls-row {
+        width: auto;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      flex: 1;
+      padding: 3px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .mode-switch {
+        flex: initial;
+        padding: 4px;
+      }
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 9px 10px;
+      min-height: 44px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .mode-btn {
+        padding: 8px 14px;
+        min-height: 38px;
+        font-size: 13px;
+      }
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 9px 12px;
+      min-height: 44px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-shrink: 0;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .icon-btn {
+        padding: 8px 12px;
+        min-height: 38px;
+        font-size: 13px;
+      }
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Ô tìm kiếm dùng font-size 16px trên mobile tránh trình duyệt tự phóng to */
+    .search-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 42px 10px 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .search-input {
+        font-size: 14px;
+        min-height: 40px;
+      }
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      min-width: 36px;
+      min-height: 36px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    /* Thanh thống kê chế độ Luyện thi */
+    .quiz-bar {
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .quiz-bar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+    }
+
+    .quiz-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    @media (min-width: 640px) {
+      .quiz-stats {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        font-size: 13px;
+      }
+    }
+
+    .stat-correct {
+      color: var(--success-text);
+    }
+
+    .stat-wrong {
+      color: var(--danger-text);
+    }
+
+    .stat-rate {
+      color: var(--primary);
+    }
+
+    .quiz-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .quiz-actions {
+        width: auto;
+      }
+    }
+
+    .progress-track {
+      flex: 1 1 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .progress-track {
+        flex: 0 0 110px;
+      }
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .btn-shuffle {
+      flex: 1;
+      border: 1px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 9px 12px;
+      min-height: 44px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 768px) {
+      .btn-shuffle {
+        flex: initial;
+        padding: 7px 12px;
+        min-height: 36px;
+      }
+    }
+
+    .btn-shuffle:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-wrong-retry {
+      flex: 1;
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      padding: 9px 12px;
+      min-height: 44px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 768px) {
+      .btn-wrong-retry {
+        flex: initial;
+        padding: 7px 12px;
+        min-height: 36px;
+      }
+    }
+
+    .btn-wrong-retry:hover {
+      background: var(--warn-border);
+      color: #ffffff;
+    }
+
+    .btn-wrong-retry:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* =====================================================================
+       NỘI DUNG CÂU HỎI & LỰA CHỌN ĐÁP ÁN
+       ===================================================================== */
+    main {
+      flex: 1;
+      padding: 16px 0 32px;
+    }
+
+    @media (min-width: 640px) {
+      main {
+        padding: 22px 0 36px;
+      }
+    }
+
+    .meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    @media (min-width: 640px) {
+      .meta-bar {
+        margin-bottom: 16px;
+        font-size: 13px;
+      }
+    }
+
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .questions-list {
+        gap: 16px;
+      }
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 15px 14px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+
+    @media (min-width: 640px) {
+      .q-card {
+        border-radius: 16px;
+        padding: 20px;
+      }
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .q-badge.warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .q-index {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .q-title {
+      margin: 0 0 14px;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+
+    @media (min-width: 640px) {
+      .q-title {
+        margin: 0 0 16px;
+        font-size: 16px;
+      }
+    }
+
+    .q-num {
+      color: var(--primary);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    @media (min-width: 640px) {
+      .options-list {
+        gap: 10px;
+      }
+    }
+
+    .opt-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .opt-btn {
+        flex-wrap: nowrap;
+        padding: 12px 14px;
+        gap: 12px;
+      }
+    }
+
+    .opt-btn.interactive {
+      cursor: pointer;
+    }
+
+    .opt-btn.interactive:hover,
+    .opt-btn.interactive:active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .opt-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .opt-btn.dimmed {
+      opacity: 0.72;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      min-height: 28px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: var(--success-border);
+      border-color: var(--success-border);
+      color: #ffffff;
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: var(--danger-border);
+      border-color: var(--danger-border);
+      color: #ffffff;
+    }
+
+    .opt-text {
+      flex: 1 1 calc(100% - 42px);
+      min-width: 0;
+    }
+
+    @media (min-width: 640px) {
+      .opt-text {
+        flex: 1;
+      }
+    }
+
+    .opt-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface);
+      margin-left: 38px;
+    }
+
+    @media (min-width: 640px) {
+      .opt-tag {
+        font-size: 12px;
+        margin-left: auto;
+        background: transparent;
+        padding: 0;
+      }
+    }
+
+    .opt-btn.correct .opt-tag {
+      color: var(--success-text);
+    }
+
+    .opt-btn.wrong .opt-tag {
+      color: var(--danger-text);
+    }
+
+    .q-note {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 44px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .empty-btn {
+      margin-top: 14px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 11px 18px;
+      min-height: 44px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* =====================================================================
+       CHÂN TRANG CHỈ CÓ NÚT LÊN ĐẦU TRANG
+       ===================================================================== */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 14px 0 calc(14px + env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+    }
+
+    .top-link {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--primary);
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 13px;
+      min-height: 44px;
+      padding: 9px 18px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .top-link:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
     }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen antialiased">
-  <!-- Khung ứng dụng chính căn giữa kiểu mobile-first -->
-  <div id="app" class="max-w-2xl mx-auto min-h-screen bg-slate-50 dark:bg-slate-900 shadow-xl flex flex-col relative">
-    <!-- Thanh điều hướng trên cùng (Top Bar) -->
-    <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-3 py-2.5 flex items-center justify-between gap-2">
-      <button
-        id="btnResetTop"
-        type="button"
-        title="Đặt lại bộ lọc & cuộn lên đầu"
-        class="p-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition flex items-center justify-center"
-      >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-        </svg>
-      </button>
+<body>
 
-      <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white truncate text-center">
-        Trắc Nghiệm SQL Server
-      </h1>
-
-      <button
-        id="btnStatsMenu"
-        type="button"
-        title="Thống kê & Hướng dẫn"
-        class="p-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition flex items-center justify-center"
-      >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-        </svg>
-      </button>
-    </header>
-
-    <!-- Phần đầu trang: Thẻ tóm tắt, chuyển chế độ, tìm kiếm và bộ lọc -->
-    <section class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-3.5 pt-3.5 pb-3 space-y-3 shadow-sm">
-      <!-- Thẻ tóm tắt nổi bật (Hero Card) -->
-      <div class="flex items-center justify-between gap-3 bg-gradient-to-r from-red-50 via-white to-amber-50 dark:from-red-950/40 dark:via-slate-800/80 dark:to-slate-800/60 border border-red-100 dark:border-red-900/40 rounded-2xl p-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-11 h-11 rounded-2xl bg-red-600 text-white flex items-center justify-center shadow-md shadow-red-600/25 shrink-0">
-            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
-              <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
+  <header>
+    <div class="container header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
             </svg>
           </div>
-          <div class="min-w-0">
-            <div class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white truncate">
-              Trắc Nghiệm SQL Server
-            </div>
-            <div id="heroSubtitle" class="text-xs text-slate-600 dark:text-slate-400 truncate">
-              Ngân hàng 50 câu hỏi chuẩn T-SQL & Quản trị hệ thống
-            </div>
-          </div>
+          <h1>Ôn Tập Trắc Nghiệm SQL Server</h1>
         </div>
-        <span id="filteredCountBadge" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-red-600 text-white shrink-0">
-          50 câu
-        </span>
+
+        <div class="controls-row">
+          <div class="mode-switch">
+            <button id="modeReviewBtn" type="button" class="mode-btn active">Ôn tập (Xem đáp án)</button>
+            <button id="modeQuizBtn" type="button" class="mode-btn">Luyện thi (Ngẫu nhiên)</button>
+          </div>
+
+          <button id="themeToggleBtn" type="button" class="icon-btn" aria-label="Đổi giao diện Sáng/Tối">
+            <span id="themeLabel">Giao diện Tối</span>
+          </button>
+        </div>
       </div>
 
-      <!-- Hàng nút chuyển chế độ Ôn tập / Luyện thi / Giao diện tối -->
-      <div class="grid grid-cols-3 gap-2">
-        <button
-          id="modeReviewBtn"
-          type="button"
-          class="py-2.5 px-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition flex items-center justify-center gap-1.5"
-        >
-          <span>Ôn tập (Xem đáp án)</span>
-        </button>
-
-        <button
-          id="modeExamBtn"
-          type="button"
-          class="py-2.5 px-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition flex items-center justify-center gap-1.5"
-        >
-          <span>Luyện thi (Ngẫu nhiên)</span>
-        </button>
-
-        <button
-          id="themeToggleBtn"
-          type="button"
-          class="py-2.5 px-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 transition flex items-center justify-center gap-1.5"
-        >
-          <span id="themeIcon">🌙</span>
-          <span id="themeLabel">Giao diện Tối</span>
-        </button>
-      </div>
-
-      <!-- Thanh tìm kiếm từ khóa -->
-      <div class="relative">
-        <span class="absolute inset-y-0 left-3 flex items-center text-slate-400 pointer-events-none">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+      <div id="searchWrap" class="search-wrap">
+        <span class="search-icon">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
         </span>
         <input
-          id="searchInput"
           type="text"
-          placeholder="Tìm kiếm từ khóa câu hỏi hoặc nội dung đáp án.."
-          class="w-full pl-9 pr-9 py-2.5 rounded-xl text-sm bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500/40 focus:border-red-500 transition"
+          id="searchInput"
+          class="search-input"
+          placeholder="Tìm kiếm từ khóa câu hỏi hoặc đáp án..."
         />
-        <button
-          id="clearSearchBtn"
-          type="button"
-          class="hidden absolute inset-y-0 right-2.5 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1"
-          title="Xóa từ khóa"
-        >
-          ✕
-        </button>
+        <button id="clearSearchBtn" type="button" class="clear-btn hidden" aria-label="Xóa từ khóa">✕</button>
       </div>
 
-      <!-- Hàng chip lọc mức độ khó -->
-      <div id="difficultyChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-        <button data-diff="all" type="button" class="diff-chip px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap border transition">
-          Tất cả mức độ
-        </button>
-        <button data-diff="1" type="button" class="diff-chip px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap border transition">
-          Mức độ 1
-        </button>
-        <button data-diff="2" type="button" class="diff-chip px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap border transition">
-          Mức độ 2
-        </button>
-      </div>
-
-      <!-- Hàng chip lọc theo chương / chủ đề -->
-      <div id="topicChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-        <button data-topic="all" type="button" class="topic-chip px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition">
-          Tất cả các bài (50)
-        </button>
-        <button data-topic="c1-2" type="button" class="topic-chip px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition">
-          Chương 1–2: Cơ bản & Truy vấn
-        </button>
-        <button data-topic="c3-4" type="button" class="topic-chip px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition">
-          Chương 3–4: Function, SP, Trigger
-        </button>
-        <button data-topic="c5-6" type="button" class="topic-chip px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition">
-          Chương 5–6: Index, Bảo mật & Backup
-        </button>
-      </div>
-    </section>
-
-    <!-- Thanh trạng thái chế độ Luyện thi (chỉ hiển thị khi ở chế độ Luyện thi) -->
-    <div id="examHud" class="hidden sticky top-[57px] z-20 bg-amber-50/95 dark:bg-amber-950/90 backdrop-blur border-b border-amber-200 dark:border-amber-800 px-3.5 py-2.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-3 text-xs sm:text-sm font-bold text-amber-950 dark:text-amber-100">
-        <span id="examProgressText">Đã làm: 0/50</span>
-        <span class="text-emerald-700 dark:text-emerald-400" id="examScoreText">Điểm: 0</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <button
-          id="reshuffleExamBtn"
-          type="button"
-          class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-amber-300 dark:border-amber-700 hover:bg-amber-100 dark:hover:bg-slate-700 active:scale-95 transition"
-        >
-          Trộn lại
-        </button>
-        <button
-          id="submitExamBtn"
-          type="button"
-          class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-red-600 text-white hover:bg-red-700 active:scale-95 transition shadow-sm"
-        >
-          Nộp bài / Xem kết quả
-        </button>
-      </div>
-    </div>
-
-    <!-- Khu vực hiển thị danh sách câu hỏi -->
-    <main id="questionList" class="flex-1 px-3.5 py-4 space-y-4"></main>
-
-    <!-- Thông báo hộp thoại (thay thế hoàn toàn alert/confirm) -->
-    <div id="modalBackdrop" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div id="modalCard" class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
-        <div class="px-4 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-          <h2 id="modalTitle" class="font-bold text-base text-slate-900 dark:text-white">Thông báo</h2>
-          <button id="closeModalBtn" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
-            ✕
-          </button>
+      <div id="quizStatsBar" class="quiz-bar hidden">
+        <div class="quiz-stats">
+          <span>Đã làm: <strong id="statAnswered">0/0</strong></span>
+          <span class="stat-correct">Đúng: <strong id="statCorrect">0</strong></span>
+          <span class="stat-wrong">Sai: <strong id="statWrong">0</strong></span>
+          <span class="stat-rate">Tỷ lệ đúng: <strong id="statRate">0%</strong></span>
         </div>
-        <div id="modalBody" class="p-4 text-sm text-slate-700 dark:text-slate-300 space-y-3 max-h-[75vh] overflow-y-auto"></div>
-        <div id="modalFooter" class="px-4 py-3 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
-          <button id="modalOkBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-red-600 text-white hover:bg-red-700 transition">
-            Đóng
-          </button>
+
+        <div class="quiz-actions">
+          <div class="progress-track">
+            <div id="progressBar" class="progress-fill"></div>
+          </div>
+          <button id="retryWrongBtn" type="button" class="btn-wrong-retry" disabled>Ôn lại các câu làm sai (0)</button>
+          <button id="shuffleQuizBtn" type="button" class="btn-shuffle">Làm lại (Xáo trộn mới)</button>
         </div>
       </div>
     </div>
-  </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="meta-bar">
+        <p id="resultCountText" style="margin:0;">Đang tải dữ liệu...</p>
+        <span id="wrongModeBanner" class="hidden" style="color:var(--warn-text);font-weight:600;">Đang làm lại các câu trả lời sai</span>
+      </div>
+
+      <div id="questionsContainer" class="questions-list"></div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <div style="font-size:16px;font-weight:600;">Không tìm thấy câu hỏi phù hợp</div>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">Thử nhập từ khóa khác để tìm kiếm.</div>
+        <button id="resetFilterBtn" type="button" class="empty-btn">Đặt lại tìm kiếm</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <button type="button" class="top-link" onclick="window.scrollTo({top:0,behavior:'smooth'})">Lên đầu trang ↑</button>
+  </footer>
 
   <script>
     // =========================================================================
-    // 1. DỮ LIỆU 50 CÂU HỎI TRẮC NGHIỆM SQL SERVER (ĐÁP ÁN CHUẨN ĐÃ KIỂM CHỨNG)
+    // CƠ SỞ DỮ LIỆU 40 CÂU HỎI TRẮC NGHIỆM SQL SERVER (CÂU 1 -> CÂU 40)
     // =========================================================================
     const QUESTIONS = [
       {
-        id: 1,
-        topic: "c1-2",
-        topicLabel: "Chương 1–2: Cơ bản & Truy vấn",
-        diff: 1,
-        question: "Khi sử dụng câu lệnh INSERT INTO để nhập một chuỗi ký tự tiếng Việt có dấu vào cột kiểu NVARCHAR, ta cần đặt ký tự nào ngay trước cặp dấu nháy đơn chứa chuỗi?",
+        id: 'SQL-1',
+        qNum: 'Câu 1',
+        question: 'Khi sử dụng câu lệnh INSERT INTO để nhập một chuỗi ký tự tiếng Việt có dấu vào cột kiểu NVARCHAR, ta cần đặt ký tự nào ngay trước cặp dấu nháy đơn chứa chuỗi?',
         options: {
           A: "Đặt ký tự dấu @ ngay trước cặp dấu nháy đơn (ví dụ @'Toán')",
           B: "Đặt ký tự chữ N viết hoa ngay trước dấu nháy đơn (ví dụ N'Toán')",
           C: "Đặt ký tự chữ V viết hoa ngay trước dấu nháy đơn (ví dụ V'Toán')",
           D: "Đặt ký tự chữ U viết hoa ngay trước dấu nháy đơn (ví dụ U'Toán')"
         },
-        answer: "B"
+        answer: 'B'
       },
       {
-        id: 2,
-        topic: "c3-4",
-        topicLabel: "Chương 3–4: Function, SP, Trigger",
-        diff: 2,
-        question: "Trong bài toán viết Trigger không cho phép xóa cùng lúc nhiều hơn 2 lớp trong bảng DMLOP, điều kiện kiểm tra nào được sử dụng trong Trigger FOR DELETE?",
+        id: 'SQL-2',
+        qNum: 'Câu 2',
+        question: 'Trong bài toán viết Trigger không cho phép xóa cùng lúc nhiều hơn 2 lớp trong bảng DMLOP, điều kiện kiểm tra nào được sử dụng trong Trigger FOR DELETE?',
         options: {
-          A: "IF ((SELECT COUNT(*) FROM INSERTED) > 2) BEGIN PRINT ... ROLLBACK TRANSACTION END",
-          B: "IF ((SELECT COUNT(*) FROM DELETED) > 2) BEGIN PRINT ... ROLLBACK TRANSACTION END",
-          C: "IF ((SELECT COUNT(*) FROM DMLOP) > 2) BEGIN PRINT ... COMMIT TRANSACTION END",
-          D: "IF (@@FETCH_STATUS > 2) BEGIN PRINT ... ROLLBACK TRANSACTION END"
+          A: 'IF ((SELECT COUNT(*) FROM INSERTED) > 2) BEGIN PRINT ... ROLLBACK TRANSACTION END',
+          B: 'IF ((SELECT COUNT(*) FROM DELETED) > 2) BEGIN PRINT ... ROLLBACK TRANSACTION END',
+          C: 'IF ((SELECT COUNT(*) FROM DMLOP) > 2) BEGIN PRINT ... COMMIT TRANSACTION END',
+          D: 'IF (@@FETCH_STATUS > 2) BEGIN PRINT ... ROLLBACK TRANSACTION END'
         },
-        answer: "B"
+        answer: 'B'
       },
       {
-        id: 3,
-        topic: "c3-4",
-        topicLabel: "Chương 3–4: Function, SP, Trigger",
-        diff: 1,
-        question: "Khi tạo một Hàm trả về giá trị vô hướng (Scalar-valued Function) bằng lệnh CREATE FUNCTION, từ khóa quy định kiểu dữ liệu trả về ở phần đầu hàm được viết như thế nào?",
+        id: 'SQL-3',
+        qNum: 'Câu 3',
+        question: 'Khi tạo một Hàm trả về giá trị vô hướng (Scalar-valued Function) bằng lệnh CREATE FUNCTION, từ khóa quy định kiểu dữ liệu trả về ở phần đầu hàm được viết như thế nào?',
         options: {
-          A: "Sử dụng từ khóa OUTPUT <kiểu_dữ_liệu> ngay sau danh sách tham số vào",
-          B: "Sử dụng từ khóa RETURN <kiểu_dữ_liệu> (không có chữ S ở cuối từ RETURN)",
-          C: "Sử dụng từ khóa EXPORT <kiểu_dữ_liệu> ngay trước từ khóa bắt đầu BEGIN",
-          D: "Sử dụng từ khóa RETURNS <kiểu_dữ_liệu> (có chữ S ở cuối từ RETURNS)"
+          A: 'Sử dụng từ khóa OUTPUT <kiểu_dữ_liệu> ngay sau danh sách tham số vào',
+          B: 'Sử dụng từ khóa RETURN <kiểu_dữ_liệu> (không có chữ S ở cuối từ RETURN)',
+          C: 'Sử dụng từ khóa EXPORT <kiểu_dữ_liệu> ngay trước từ khóa bắt đầu BEGIN',
+          D: 'Sử dụng từ khóa RETURNS <kiểu_dữ_liệu> (có chữ S ở cuối từ RETURNS)'
         },
-        answer: "D"
+        answer: 'D'
       },
       {
-        id: 4,
-        topic: "c5-6",
-        topicLabel: "Chương 5–6: Index, Bảo mật & Backup",
-        diff: 1,
-        question: "Nếu một bảng không có chỉ mục (Index), khi thực hiện tìm kiếm một dòng dữ liệu, SQL Server sẽ phải thực hiện thao tác nào gây ảnh hưởng xấu đến hiệu suất?",
+        id: 'SQL-4',
+        qNum: 'Câu 4',
+        question: 'Nếu một bảng không có chỉ mục (Index), khi thực hiện tìm kiếm một dòng dữ liệu, SQL Server sẽ phải thực hiện thao tác nào gây ảnh hưởng xấu đến hiệu suất?',
         options: {
-          A: "Thực hiện thao tác quét qua toàn bộ bảng (Table Scan)",
-          B: "Thực hiện thao tác khóa toàn bộ cơ sở dữ liệu (Database Lock)",
-          C: "Thực hiện thao tác tìm kiếm nhị phân trên cây (Index Seek)",
-          D: "Thực hiện thao tác biên dịch lại toàn bộ thủ tục (Recompile)"
+          A: 'Thực hiện thao tác quét qua toàn bộ bảng (Table Scan)',
+          B: 'Thực hiện thao tác khóa toàn bộ cơ sở dữ liệu (Database Lock)',
+          C: 'Thực hiện thao tác tìm kiếm nhị phân trên cây (Index Seek)',
+          D: 'Thực hiện thao tác biên dịch lại toàn bộ thủ tục (Recompile)'
         },
-        answer: "A"
+        answer: 'A'
       },
       {
-        id: 5,
-        topic: "c1-2",
-        topicLabel: "Chương 1–2: Cơ bản & Truy vấn",
-        diff: 1,
-        question: "Khi sử dụng câu lệnh INSERT INTO ... SELECT ... để chèn dữ liệu lấy từ bảng khác vào bảng đích, yêu cầu bắt buộc đối với kết quả của lệnh SELECT là gì?",
+        id: 'SQL-5',
+        qNum: 'Câu 5',
+        question: 'Khi sử dụng câu lệnh INSERT INTO ... SELECT ... để chèn dữ liệu lấy từ bảng khác vào bảng đích, yêu cầu bắt buộc đối với kết quả của lệnh SELECT là gì?',
         options: {
-          A: "Tên các cột trong bảng nguồn phải giống hệt tên cột trong bảng đích",
-          B: "Số cột phải bằng với số cột cần nhập và tương thích về kiểu dữ liệu",
-          C: "Bảng nguồn bắt buộc phải có số lượng dòng ít hơn 100 dòng dữ liệu",
-          D: "Câu lệnh SELECT bắt buộc phải sử dụng mệnh đề phân nhóm GROUP BY"
+          A: 'Tên các cột trong bảng nguồn phải giống hệt tên cột trong bảng đích',
+          B: 'Số cột phải bằng với số cột cần nhập và tương thích về kiểu dữ liệu',
+          C: 'Bảng nguồn bắt buộc phải có số lượng dòng ít hơn 100 dòng dữ liệu',
+          D: 'Câu lệnh SELECT bắt buộc phải sử dụng mệnh đề phân nhóm GROUP BY'
         },
-        answer: "B"
+        answer: 'B'
       },
       {
-        id: 6,
-        topic: "c3-4",
-        topicLabel: "Chương 3–4: Function, SP, Trigger",
-        diff: 1,
-        question: "Khi gọi một Hàm vô hướng do người dùng tự định nghĩa (ví dụ hàm XEPLOAI) ở bên trong câu lệnh SELECT, quy tắc viết lời gọi hàm bắt buộc là gì?",
+        id: 'SQL-6',
+        qNum: 'Câu 6',
+        question: 'Khi gọi một Hàm vô hướng do người dùng tự định nghĩa (ví dụ hàm XEPLOAI) ở bên trong câu lệnh SELECT, quy tắc viết lời gọi hàm bắt buộc là gì?',
         options: {
-          A: "Phải ghi kèm tên chủ sở hữu (schema) phía trước tên hàm, ví dụ: dbo.XEPLOAI(Diem)",
-          B: "Phải đặt dấu @ ngay phía trước tên hàm khi gọi, ví dụ: @XEPLOAI(Diem)",
-          C: "Không được viết dấu ngoặc đơn chứa tham số khi gọi hàm ở trong câu lệnh SELECT",
-          D: "Phải đặt từ khóa EXECUTE ngay phía trước tên hàm, ví dụ: EXEC XEPLOAI(Diem)"
+          A: 'Phải ghi kèm tên chủ sở hữu (schema) phía trước tên hàm, ví dụ: dbo.XEPLOAI(Diem)',
+          B: 'Phải đặt dấu @ ngay phía trước tên hàm khi gọi, ví dụ: @XEPLOAI(Diem)',
+          C: 'Không được viết dấu ngoặc đơn chứa tham số khi gọi hàm ở trong câu lệnh SELECT',
+          D: 'Phải đặt từ khóa EXECUTE ngay phía trước tên hàm, ví dụ: EXEC XEPLOAI(Diem)'
         },
-        answer: "A"
+        answer: 'A'
       },
       {
-        id: 7,
-        topic: "c3-4",
-        topicLabel: "Chương 3–4: Function, SP, Trigger",
-        diff: 2,
-        question: "Trong phần thân của một Trigger được định nghĩa cho sự kiện INSERT, UPDATE, hàm kiểm tra IF UPDATE(<tên_cột>) có tác dụng gì?",
+        id: 'SQL-7',
+        qNum: 'Câu 7',
+        question: 'Trong phần thân của một Trigger được định nghĩa cho sự kiện INSERT, UPDATE, hàm kiểm tra IF UPDATE(<tên_cột>) có tác dụng gì?',
         options: {
-          A: "Kiểm tra xem người dùng đang thực hiện thao tác có thuộc nhóm quyền quản trị viên hệ thống Sysadmin hay không",
-          B: "Kiểm tra xem cột đó có đang bị xóa khỏi cấu trúc của bảng thông qua lệnh ALTER TABLE DROP COLUMN hay không",
-          C: "Tự động thực hiện câu lệnh cập nhật giá trị của cột đó tăng thêm 1 đơn vị mà không cần viết câu lệnh UPDATE...SET",
-          D: "Kiểm tra xem câu lệnh vừa kích hoạt Trigger có làm thay đổi (tác động) dữ liệu lên cột được chỉ định hay không (chỉ dùng cho Insert, Update)"
+          A: 'Kiểm tra xem người dùng đang thực hiện thao tác có thuộc nhóm quyền quản trị viên hệ thống Sysadmin hay không',
+          B: 'Kiểm tra xem cột đó có đang bị xóa khỏi cấu trúc của bảng thông qua lệnh ALTER TABLE DROP COLUMN hay không',
+          C: 'Tự động thực hiện câu lệnh cập nhật giá trị của cột đó tăng thêm 1 đơn vị mà không cần viết câu lệnh UPDATE...SET',
+          D: 'Kiểm tra xem câu lệnh vừa kích hoạt Trigger có làm thay đổi (tác động) dữ liệu lên cột được chỉ định hay không (chỉ dùng cho Insert, Update)'
         },
-        answer: "D"
+        answer: 'D'
       },
       {
-        id: 8,
-        topic: "c1-2",
-        topicLabel: "Chương 1–2: Cơ bản & Truy vấn",
-        diff: 2,
-        question: "Trong SQL Server, mệnh đề COMPUTE ... BY <tên_cột> đặt ở cuối câu lệnh SELECT có tác dụng gì và yêu cầu đi kèm nào?",
+        id: 'SQL-8',
+        qNum: 'Câu 8',
+        question: 'Trong SQL Server, mệnh đề COMPUTE ... BY <tên_cột> đặt ở cuối câu lệnh SELECT có tác dụng gì và yêu cầu đi kèm nào?',
         options: {
-          A: "Xóa bỏ các nhóm dữ liệu có tổng bằng không và bắt buộc phải đi kèm mệnh đề HAVING",
-          B: "Tạo dòng thống kê dữ liệu theo từng nhóm ở kết quả và bắt buộc phải đi kèm mệnh đề ORDER BY cột đó",
-          C: "Sắp xếp lại thứ tự vật lý của bảng dữ liệu gốc và bắt buộc phải đi kèm từ khóa DISTINCT",
-          D: "Tạo một bảng dữ liệu mới lưu trữ kết quả thống kê và bắt buộc phải đi kèm mệnh đề INTO"
+          A: 'Xóa bỏ các nhóm dữ liệu có tổng bằng không và bắt buộc phải đi kèm mệnh đề HAVING',
+          B: 'Tạo dòng thống kê dữ liệu theo từng nhóm ở kết quả và bắt buộc phải đi kèm mệnh đề ORDER BY cột đó',
+          C: 'Sắp xếp lại thứ tự vật lý của bảng dữ liệu gốc và bắt buộc phải đi kèm từ khóa DISTINCT',
+          D: 'Tạo một bảng dữ liệu mới lưu trữ kết quả thống kê và bắt buộc phải đi kèm mệnh đề INTO'
         },
-        answer: "B"
+        answer: 'B'
       },
       {
-        id: 9,
-        topic: "c1-2",
-        topicLabel: "Chương 1–2: Cơ bản & Truy vấn",
-        diff: 1,
-        question: "Trong mô hình Client/Server của SQL Server, nhóm phương thức kết nối nào sau đây được hỗ trợ để các ứng dụng máy trạm giao tiếp với máy chủ?",
+        id: 'SQL-9',
+        qNum: 'Câu 9',
+        question: 'Trong mô hình Client/Server của SQL Server, nhóm phương thức kết nối nào sau đây được hỗ trợ để các ứng dụng máy trạm giao tiếp với máy chủ?',
         options: {
-          A: "Phương thức HTML, CSS, XML và JSON",
-          B: "Phương thức HTTP, FTP, SMTP và POP3",
-          C: "Phương thức BIOS, CMOS, UEFI và SATA",
-          D: "Phương thức OLE DB, ODBC và DB-Library"
+          A: 'Phương thức HTML, CSS, XML và JSON',
+          B: 'Phương thức HTTP, FTP, SMTP và POP3',
+          C: 'Phương thức BIOS, CMOS, UEFI và SATA',
+          D: 'Phương thức OLE DB, ODBC và DB-Library'
         },
-        answer: "D"
+        answer: 'D'
       },
       {
-        id: 10,
-        topic: "c3-4",
-        topicLabel: "Chương 3–4: Function, SP, Trigger",
-        diff: 1,
-        question: "Trong thủ tục lưu trữ của SQL Server, lệnh RETURN được dùng để kết thúc thủ tục và trả về một giá trị số nguyên. Theo quy ước chuẩn, giá trị mặc định khi thành công và không thành công là gì?",
+        id: 'SQL-10',
+        qNum: 'Câu 10',
+        question: 'Trong thủ tục lưu trữ của SQL Server, lệnh RETURN được dùng để kết thúc thủ tục và trả về một giá trị số nguyên. Theo quy ước chuẩn, giá trị mặc định khi thành công và không thành công là gì?',
         options: {
-          A: "Mặc định thành công là RETURN NULL, quy ước không thành công là RETURN ERROR",
-          B: "Mặc định thành công là RETURN TRUE, quy ước không thành công là RETURN FALSE",
-          C: "Mặc định thành công là RETURN 0, quy ước không thành công là RETURN -1 (hoặc khác 0)",
-          D: "Mặc định thành công là RETURN 100, quy ước không thành công là RETURN 0"
+          A: 'Mặc định thành công là RETURN NULL, quy ước không thành công là RETURN ERROR',
+          B: 'Mặc định thành công là RETURN TRUE, quy ước không thành công là RETURN FALSE',
+          C: 'Mặc định thành công là RETURN 0, quy ước không thành công là RETURN -1 (hoặc khác 0)',
+          D: 'Mặc định thành công là RETURN 100, quy ước không thành công là RETURN 0'
         },
-        answer: "C"
+        answer: 'C'
       },
       {
-        id: 11,
-        topic: "c3-4",
-        topicLabel: "Chương 3–4: Function, SP, Trigger",
-        diff: 2,
-        question: "Điểm khác biệt cơ bản nhất giữa đối tượng Hàm (Function) và Thủ tục lưu trữ (Stored Procedure) trong SQL Server là gì?",
+        id: 'SQL-11',
+        qNum: 'Câu 11',
+        question: 'Điểm khác biệt cơ bản nhất giữa đối tượng Hàm (Function) và Thủ tục lưu trữ (Stored Procedure) trong SQL Server là gì?',
         options: {
-          A: "Hàm được gọi thực thi độc lập bằng từ khóa EXECUTE, còn Thủ tục lưu trữ bắt buộc phải nhúng vào trong mệnh đề WHERE của lệnh SELECT",
-          B: "Thủ tục lưu trữ không được phép nhận tham số đầu vào, còn Hàm cho phép khai báo tối đa 5000 tham số đầu vào và đầu ra",
-          C: "Thủ tục lưu trữ chỉ được phép chứa câu lệnh SELECT, còn Hàm được phép thực hiện các lệnh INSERT, UPDATE, DELETE trên các bảng thật",
-          D: "Hàm luôn bắt buộc phải trả về một giá trị (kiểu vô hướng hoặc kiểu bảng) thông qua lệnh RETURN và có thể dùng trực tiếp trong câu lệnh SELECT"
+          A: 'Hàm được gọi thực thi độc lập bằng từ khóa EXECUTE, còn Thủ tục lưu trữ bắt buộc phải nhúng vào trong mệnh đề WHERE của lệnh SELECT',
+          B: 'Thủ tục lưu trữ không được phép nhận tham số đầu vào, còn Hàm cho phép khai báo tối đa 5000 tham số đầu vào và đầu ra',
+          C: 'Thủ tục lưu trữ chỉ được phép chứa câu lệnh SELECT, còn Hàm được phép thực hiện các lệnh INSERT, UPDATE, DELETE trên các bảng thật',
+          D: 'Hàm luôn bắt buộc phải trả về một giá trị (kiểu vô hướng hoặc kiểu bảng) thông qua lệnh RETURN và có thể dùng trực tiếp trong câu lệnh SELECT'
         },
-        answer: "D"
+        answer: 'D'
       },
       {
-        id: 12,
-        topic: "c3-4",
-        topicLabel: "Chương 3–4: Function, SP, Trigger",
-        diff: 1,
-        question: "Khi một thủ tục lưu trữ có sử dụng tham số đầu ra (tham số xuất để trả giá trị về cho biến ở lời gọi), ta phải dùng từ khóa nào khi khai báo tham số và khi gọi thủ tục?",
+        id: 'SQL-12',
+        qNum: 'Câu 12',
+        question: 'Khi một thủ tục lưu trữ có sử dụng tham số đầu ra (tham số xuất để trả giá trị về cho biến ở lời gọi), ta phải dùng từ khóa nào khi khai báo tham số và khi gọi thủ tục?',
         options: {
-          A: "Thêm từ khóa RETURN sau kiểu dữ liệu lúc khai báo và thêm từ khóa GET sau tên biến ở trong lời gọi thủ tục",
-          B: "Thêm từ
+          A: 'Thêm từ khóa RETURN sau kiểu dữ liệu lúc khai báo và thêm từ khóa GET sau tên biến ở trong lời gọi thủ tục',
+          B: 'Thêm từ khóa EXPORT sau kiểu dữ liệu lúc khai báo và thêm từ khóa IMPORT sau tên biến ở trong lời gọi',
+          C: 'Thêm ký hiệu hai dấu @@ trước tên tham số lúc khai báo và không cần ghi gì thêm ở trong lời gọi thủ tục',
+          D: 'Thêm từ khóa OUTPUT (hoặc OUT) sau kiểu dữ liệu lúc khai báo và thêm OUTPUT (hoặc OUT) sau tên biến lúc gọi'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'SQL-13',
+        qNum: 'Câu 13',
+        question: 'Tập tin nhật ký giao dịch (Transaction Log File) trong cấu trúc lưu trữ của SQL Server có phần mở rộng mặc định là gì?',
+        options: {
+          A: 'Tập tin nhật ký có phần mở rộng là *.ndf',
+          B: 'Tập tin nhật ký có phần mở rộng là *.mdf',
+          C: 'Tập tin nhật ký có phần mở rộng là *.ldf',
+          D: 'Tập tin nhật ký có phần mở rộng là *.sql'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'SQL-14',
+        qNum: 'Câu 14',
+        question: 'Điểm khác biệt cơ bản về mặt phạm vi xóa dữ liệu giữa hai câu lệnh DELETE và TRUNCATE TABLE trong SQL Server là gì?',
+        options: {
+          A: 'TRUNCATE chỉ xóa được tối đa 200 dòng, còn DELETE xóa được không giới hạn dòng',
+          B: 'DELETE xóa cả cấu trúc bảng dữ liệu, còn TRUNCATE chỉ xóa dữ liệu bên trong bảng',
+          C: 'TRUNCATE có thể dùng WHERE để xóa từng dòng, còn DELETE luôn xóa toàn bộ bảng',
+          D: 'DELETE có thể dùng WHERE để xóa có điều kiện, còn TRUNCATE luôn xóa toàn bộ bảng'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'SQL-15',
+        qNum: 'Câu 15',
+        question: 'Thủ tục hệ thống nào trong SQL Server được sử dụng để kiểm tra xem tất cả các tiến trình hiện tại đang được thực hiện bởi tài khoản đăng nhập (loginame) nào?',
+        options: {
+          A: "Thủ tục hệ thống có tên là sp_helpdb (ví dụ: sp_helpdb 'master')",
+          B: "Thủ tục hệ thống có tên là sp_who (ví dụ: sp_who @loginame='sa')",
+          C: "Thủ tục hệ thống có tên là xp_cmdshell (ví dụ: xp_cmdshell 'dir')",
+          D: "Thủ tục hệ thống có tên là sp_rename (ví dụ: sp_rename 'table')"
+        },
+        answer: 'B'
+      },
+      {
+        id: 'SQL-16',
+        qNum: 'Câu 16',
+        question: 'Để tìm ra thông tin của 1 sinh viên có điểm trung bình chung cao nhất ở học kỳ 1 bằng cách sử dụng từ khóa TOP, ta cần kết hợp như thế nào?',
+        options: {
+          A: 'Dùng SELECT TOP 1 ... WHERE MAX(DiemTBC) mà không cần sử dụng mệnh đề GROUP BY',
+          B: 'Dùng SELECT TOP 1 ... GROUP BY ... kết hợp với ORDER BY điểm trung bình chung tăng dần (ASC)',
+          C: 'Dùng SELECT TOP 1 ... GROUP BY ... kết hợp với ORDER BY điểm trung bình chung giảm dần (DESC)',
+          D: 'Dùng SELECT TOP 100 PERCENT ... HAVING DiemTBC = MAX(DiemTBC) trong câu lệnh'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'SQL-17',
+        qNum: 'Câu 17',
+        question: 'Khi một bảng đang được tham chiếu bởi một ràng buộc FOREIGN KEY (kể cả có thiết lập ON DELETE CASCADE), điều gì xảy ra nếu ta chạy lệnh TRUNCATE TABLE trên bảng đó?',
+        options: {
+          A: 'SQL Server sẽ báo lỗi và không cho phép thực hiện lệnh TRUNCATE TABLE',
+          B: 'SQL Server sẽ tự động xóa bỏ ràng buộc khóa ngoại rồi xóa sạch bảng cha',
+          C: 'SQL Server sẽ tự động chuyển các giá trị khóa ngoại ở bảng con thành NULL',
+          D: 'SQL Server sẽ xóa toàn bộ dữ liệu ở cả bảng cha lẫn bảng con tham chiếu'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'SQL-18',
+        qNum: 'Câu 18',
+        question: 'Khi lưu trữ vật lý một cơ sở dữ liệu trong SQL Server, tập tin dữ liệu chính (Primary Data File) luôn có phần mở rộng mặc định là gì?',
+        options: {
+          A: 'Tập tin dữ liệu chính có phần mở rộng *.mdf',
+          B: 'Tập tin dữ liệu chính có phần mở rộng *.bak',
+          C: 'Tập tin dữ liệu chính có phần mở rộng *.ndf',
+          D: 'Tập tin dữ liệu chính có phần mở rộng *.ldf'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'SQL-19',
+        qNum: 'Câu 19',
+        question: 'Khi định nghĩa một Thủ tục lưu trữ (Stored Procedure), số lượng tham số tối đa có thể khai báo và dung lượng tối đa của mỗi thủ tục là bao nhiêu?',
+        options: {
+          A: 'Tối đa 1024 tham số và dung lượng tối đa của mỗi thủ tục là 64 MB',
+          B: 'Tối đa 2100 tham số và dung lượng tối đa của mỗi thủ tục là 128 MB',
+          C: 'Tối đa 32 tham số và dung lượng tối đa của mỗi thủ tục là 2 GB',
+          D: 'Tối đa 16 tham số và dung lượng tối đa của mỗi thủ tục là 900 byte'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'SQL-20',
+        qNum: 'Câu 20',
+        question: 'Về mặt quản lý vùng nhớ lưu trữ và hiệu năng thực thi, phát biểu nào sau đây là ĐÚNG khi so sánh giữa DELETE và TRUNCATE TABLE?',
+        options: {
+          A: 'Cả hai lệnh đều giữ nguyên kích thước vùng nhớ của bảng sau khi xóa hết dữ liệu',
+          B: 'TRUNCATE thực hiện nhanh hơn và giải phóng vùng lưu trữ trả lại cho SQL Server',
+          C: 'DELETE thực hiện nhanh hơn và giải phóng hoàn toàn vùng lưu trữ trả lại cho Server',
+          D: 'Tốc độ của lệnh TRUNCATE sẽ càng chậm dần khi bảng có số lượng bản ghi càng lớn'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'SQL-21',
+        qNum: 'Câu 21',
+        question: 'Trong câu lệnh cập nhật dữ liệu UPDATE, nếu không chỉ định mệnh đề điều kiện WHERE thì kết quả thực thi sẽ như thế nào?',
+        options: {
+          A: 'Chỉ có duy nhất dòng dữ liệu cuối cùng trong bảng được cập nhật mới',
+          B: 'Chỉ có duy nhất dòng dữ liệu đầu tiên trong bảng được cập nhật mới',
+          C: 'Toàn bộ các dòng hiện có trong bảng sẽ bị cập nhật theo giá trị mới',
+          D: 'Hệ thống SQL Server sẽ báo lỗi cú pháp và không cập nhật dòng nào'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'SQL-22',
+        qNum: 'Câu 22',
+        question: 'Khi gọi thực thi một thủ tục lưu trữ bằng lệnh EXEC, nếu thứ tự các đối số truyền vào KHÔNG theo đúng thứ tự các tham số hình thức lúc định nghĩa thì ta phải viết như thế nào?',
+        options: {
+          A: 'Phải đặt toàn bộ các giá trị đối số vào bên trong cặp dấu ngoặc vuông [ ] và cách nhau bằng dấu chấm phẩy',
+          B: 'Hệ thống sẽ tự động sắp xếp lại đúng vị trí dựa theo kiểu dữ liệu nên không cần viết tên tham số',
+          C: 'Bắt buộc phải dùng lệnh ALTER PROCEDURE để đảo lại thứ tự tham số trước khi thực hiện lời gọi',
+          D: 'Phải ghi rõ tên tham số kèm giá trị theo dạng: @tên_tham_số = giá_trị cho các đối số truyền vào'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'SQL-23',
+        qNum: 'Câu 23',
+        question: 'Khi thực hiện phép kết nối ngoài trái Nganh LEFT JOIN Sinhvien ON Nganh.manganh = Sinhvien.manganh, tập kết quả trả về sẽ bao gồm những dữ liệu nào?',
+        options: {
+          A: 'Tất cả các dòng của bảng Nganh (bên trái), nếu ngành nào chưa có sinh viên học thì các cột phía Sinhvien sẽ nhận giá trị NULL',
+          B: 'Tất cả các dòng của bảng Sinhvien (bên phải), các ngành không có sinh viên học sẽ không được hiển thị',
+          C: 'Chỉ hiển thị duy nhất những dòng dữ liệu bị lỗi khóa ngoại giữa hai bảng Nganh và bảng Sinhvien',
+          D: 'Chỉ những ngành đã có sinh viên theo học, các ngành chưa có sinh viên đăng ký học sẽ bị loại bỏ hoàn toàn'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'SQL-24',
+        qNum: 'Câu 24',
+        question: 'Đối với các bảng dữ liệu nằm ở máy chủ khác được kết nối thông qua Linked Server, khả năng áp dụng của lệnh DELETE và TRUNCATE như thế nào?',
+        options: {
+          A: 'TRUNCATE cho phép áp dụng qua Linked Server, còn DELETE không cho phép',
+          B: 'DELETE cho phép áp dụng qua Linked Server, còn TRUNCATE không cho phép',
+          C: 'Cả hai lệnh DELETE và TRUNCATE đều bị cấm sử dụng thông qua Linked Server',
+          D: 'Cả hai lệnh DELETE và TRUNCATE đều hoạt động tốt thông qua Linked Server'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'SQL-25',
+        qNum: 'Câu 25',
+        question: 'Khi một tài khoản Login hoặc một User mới được tạo ra trong SQL Server, mặc định tài khoản đó sẽ thuộc nhóm quyền (Role) cơ bản nào?',
+        options: {
+          A: 'Mặc định đều thuộc nhóm quyền Role Sysadmin',
+          B: 'Mặc định đều thuộc nhóm quyền Role Securityadmin',
+          C: 'Mặc định đều thuộc nhóm quyền Role Public',
+          D: 'Mặc định đều thuộc nhóm quyền Role Db_owner'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'SQL-26',
+        qNum: 'Câu 26',
+        question: 'Trong giao diện SQL Server Management Studio, để mở cửa sổ nhập dữ liệu trực tiếp vào bảng bằng chuột, ta nhấp chuột phải vào tên bảng và chọn mục nào?',
+        options: {
+          A: 'Chọn chức năng Edit Top 200 Rows trong thực đơn ngữ cảnh',
+          B: 'Chọn chức năng Select Top 1000 Rows trong thực đơn ngữ cảnh',
+          C: 'Chọn chức năng New Table trong thực đơn ngữ cảnh của bảng',
+          D: 'Chọn chức năng View Dependencies trong thực đơn ngữ cảnh'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'SQL-27',
+        qNum: 'Câu 27',
+        question: 'Theo giáo trình, SQL Server triển khai hệ thống bảo mật thông qua 4 mức bảo mật từ ngoài vào trong bao gồm những mức nào?',
+        options: {
+          A: 'Mức Mạng Internet -> Mức Trình duyệt Web -> Mức Giao thức TCP/IP -> Mức Tập tin vật lý',
+          B: 'Mức Phần cứng CPU -> Mức Bộ nhớ RAM -> Mức Ổ đĩa cứng -> Mức Câu lệnh truy vấn SELECT',
+          C: 'Mức Hệ điều hành -> Mức SQL Server -> Mức Database -> Mức Đối tượng (bảng, view, thủ tục,...)',
+          D: 'Mức Máy khách Client -> Mức Cáp mạng LAN -> Mức Công cụ SSMS -> Mức Bảng tạm Tempdb'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'SQL-28',
+        qNum: 'Câu 28',
+        question: 'Thủ tục lưu trữ hệ thống (System Stored Procedure) trong SQL Server thường được lưu trong CSDL nào và tên của nó bắt đầu bằng tiếp đầu ngữ gì?',
+        options: {
+          A: 'Được lưu trữ trong CSDL Master và tên bắt đầu bằng tiếp đầu ngữ sp_',
+          B: 'Được lưu trữ trong CSDL Msdb và tên bắt đầu bằng tiếp đầu ngữ fn_',
+          C: 'Được lưu trữ trong CSDL Tempdb và tên bắt đầu bằng tiếp đầu ngữ xp_',
+          D: 'Được lưu trữ trong CSDL Model và tên bắt đầu bằng tiếp đầu ngữ usp_'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'SQL-29',
+        qNum: 'Câu 29',
+        question: 'Khi tạo hoặc sửa một thủ tục lưu trữ, nếu ta chỉ định tùy chọn WITH ENCRYPTION trước từ khóa AS thì điều gì sẽ xảy ra?',
+        options: {
+          A: 'Nội dung mã nguồn của thủ tục sẽ được mã hóa và người dùng khác không thể xem lại được nội dung của thủ tục đó',
+          B: 'Toàn bộ dữ liệu trong các bảng mà thủ tục đó truy vấn tới sẽ bị khóa vĩnh viễn không cho phép chỉnh sửa',
+          C: 'Thủ tục đó sẽ tự động bị xóa khỏi cơ sở dữ liệu ngay sau khi người dùng ngắt kết nối khỏi SQL Server',
+          D: 'Thủ tục sẽ bắt buộc phải biên dịch lại kế hoạch thực thi mới ở mỗi lần được người dùng gọi thực hiện'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'SQL-30',
+        qNum: 'Câu 30',
+        question: 'Thành phần đặc biệt nào trong SQL Server chuyên đảm nhận việc truy vấn và đánh chỉ mục cho các dữ liệu văn bản không có cấu trúc?',
+        options: {
+          A: 'Dịch vụ phân tích đa chiều Analysis Services',
+          B: 'Dịch vụ báo cáo tổng hợp Reporting Services',
+          C: 'Dịch vụ tích hợp dữ liệu Integration Services',
+          D: 'Dịch vụ tìm kiếm văn bản Full Text Search'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'SQL-31',
+        qNum: 'Câu 31',
+        question: 'Để cấp phát một quyền thao tác (permission_name) trên một đối tượng (object_name) cho một người dùng (user_name) bằng câu lệnh T-SQL chuẩn, ta sử dụng lệnh nào?',
+        options: {
+          A: 'SET PERMISSION <permission_name> ON <object_name> FOR <user_name>',
+          B: 'GIVE <permission_name> FOR <object_name> INTO <user_name>',
+          C: 'GRANT <permission_name> ON <object_name> TO <user_name>',
+          D: 'ALLOW <user_name> DO <permission_name> AT <object_name>'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'SQL-32',
+        qNum: 'Câu 32',
+        question: 'Để cập nhật giá trị cho một cột theo nhiều trường hợp điều kiện khác nhau ngay trong một câu lệnh UPDATE, ta kết hợp sử dụng cấu trúc nào sau từ khóa SET tên_cột =?',
+        options: {
+          A: 'Sử dụng cấu trúc rẽ nhánh CASE WHEN ... THEN ... ELSE ... END',
+          B: 'Sử dụng cấu trúc vòng lặp WHILE ... BEGIN ... BREAK ... END',
+          C: 'Sử dụng cấu trúc khai báo biến cục bộ DECLARE @bien INT',
+          D: 'Sử dụng cấu trúc thủ tục lưu trữ CREATE PROCEDURE ... AS'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'SQL-33',
+        qNum: 'Câu 33',
+        question: 'Trong bài toán viết hàm TACHTEN(@ht nvarchar(30)) để tách lấy phần Tên từ chuỗi Họ và tên đầy đủ, thuật toán trong giáo trình thực hiện như thế nào?',
+        options: {
+          A: 'Dùng hàm LTRIM và RTRIM để xóa hết tất cả các khoảng trắng nằm ở giữa chuỗi Họ và tên',
+          B: 'Duyệt từng ký tự từ đầu đến cuối chuỗi để tìm vị trí khoảng trắng cuối cùng (@j), sau đó dùng SUBSTRING(@ht, @j + 1, 10) để lấy tên',
+          C: 'Dùng hàm LEFT(@ht, 5) để cắt lấy 5 ký tự đầu tiên nằm ở phía bên trái của chuỗi Họ và tên',
+          D: 'Tìm vị trí khoảng trắng đầu tiên trong chuỗi rồi cắt lấy phần chuỗi nằm phía trước khoảng trắng đó'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'SQL-34',
+        qNum: 'Câu 34',
+        question: 'Lý do nào sau đây giải thích tại sao việc sử dụng Thủ tục lưu trữ (Stored Procedure) lại có tốc độ thực thi nhanh hơn các câu lệnh SQL văn bản thông thường gửi qua mạng?',
+        options: {
+          A: 'Vì thủ tục lưu trữ được xử lý hoàn toàn bằng bộ vi xử lý của máy khách (Client) mà không cần gửi yêu cầu lên máy chủ (Server)',
+          B: 'Vì thủ tục lưu trữ không cần kiểm tra quyền truy cập (Permission) của người dùng khi thao tác trên các bảng dữ liệu',
+          C: 'Vì thủ tục lưu trữ tự động xóa bỏ toàn bộ các ràng buộc khóa ngoại và trigger trước khi thực hiện câu lệnh truy vấn',
+          D: 'Vì thủ tục đã được kiểm tra cú pháp, phân tích tối ưu và tạo sẵn kế hoạch thực thi ngay từ lần biên dịch đầu tiên để tái sử dụng'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'SQL-35',
+        qNum: 'Câu 35',
+        question: 'Trong các loại phép kết nối bảng của SQL Server, phép kết nối bằng (Equi Join) và phép kết nối tự nhiên (Natural Join) khác nhau ở điểm nào?',
+        options: {
+          A: 'Equi Join giữ lại cả các dòng dữ liệu NULL không khớp, còn Natural Join loại bỏ các dòng dữ liệu khớp nhau',
+          B: 'Equi Join hiển thị tất cả các cột (kể cả cột chung lặp lại 2 lần), còn Natural Join chỉ giữ lại một trong hai cột chung',
+          C: 'Natural Join kết nối các bảng không có khóa ngoại, còn Equi Join chỉ kết nối dựa trên phép so sánh lớn hơn',
+          D: 'Natural Join nhân số dòng của hai bảng với nhau (tích Đề-các), còn Equi Join cộng số dòng của hai bảng'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'SQL-36',
+        qNum: 'Câu 36',
+        question: 'Trong các nhóm quyền ở mức cơ sở dữ liệu (Database Roles), hai nhóm quyền db_datareader và db_datawriter lần lượt cung cấp quyền hạn gì cho User?',
+        options: {
+          A: 'db_datareader cho quyền đọc dữ liệu ở các bảng; db_datawriter cho quyền ghi, sửa, xóa dữ liệu trên các bảng trong database',
+          B: 'db_datareader cấm không cho phép đọc dữ liệu; db_datawriter cấm không cho phép ghi dữ liệu vào trong database',
+          C: 'Cả hai nhóm quyền này đều cung cấp toàn quyền sở hữu tối cao giống hệt như nhóm quyền db_owner trên database',
+          D: 'db_datareader cho quyền sao lưu cơ sở dữ liệu; db_datawriter cho quyền tạo và xóa cấu trúc các bảng trong database'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'SQL-37',
+        qNum: 'Câu 37',
+        question: 'Trong các nhóm quyền ở mức máy chủ (Server Roles), nhóm quyền nào cho phép tài khoản được phép tạo mới và sửa đổi cấu trúc các Database trên Server?',
+        options: {
+          A: 'Nhóm quyền Server Role có tên là processadmin (Process Administrators)',
+          B: 'Nhóm quyền Server Role có tên là bulkadmin (Bulk Insert Administrators)',
+          C: 'Nhóm quyền Server Role có tên là diskadmin (Disk Administrators)',
+          D: 'Nhóm quyền Server Role có tên là dbcreator (Database Creators)'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'SQL-38',
+        qNum: 'Câu 38',
+        question: 'Chỉ mục (Index) có thể được tạo trên hầu hết các cột của bảng hoặc khung nhìn, NGOẠI TRỪ các cột thuộc nhóm kiểu dữ liệu nào sau đây?',
+        options: {
+          A: 'Các kiểu dữ liệu ngày tháng như Date, Time, Datetime, Smalldatetime',
+          B: 'Các kiểu dữ liệu chuỗi ngắn như Char(10), Varchar(50), Nchar(20)',
+          C: 'Các kiểu dữ liệu số nguyên như Int, Smallint, Tinyint, Bigint',
+          D: 'Các kiểu dữ liệu đối tượng lớn như Image, Text, Varchar(max)'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'SQL-39',
+        qNum: 'Câu 39',
+        question: 'Trong hệ thống bảo mật của SQL Server, sự khác biệt về vai trò giữa tài khoản Login (System User) và tài khoản User (Database User) là gì?',
+        options: {
+          A: 'Mỗi một tài khoản Login chỉ được phép ánh xạ với duy nhất một tài khoản User trên toàn bộ hệ thống máy chủ SQL Server',
+          B: 'User dùng để đăng nhập vào hệ điều hành Windows; còn Login chỉ dùng để phân quyền đọc dữ liệu trên một bảng duy nhất',
+          C: 'Login dùng để xác thực đăng nhập ở mức Server; còn User gắn với một Login để cấp quyền truy cập và thao tác trên một Database cụ thể',
+          D: 'Tài khoản User có quyền cao hơn tài khoản Login và có thể tự động xóa bỏ tài khoản quản trị viên SA của hệ thống'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'SQL-40',
+        qNum: 'Câu 40',
+        question: 'Trong kỹ thuật sao lưu cơ sở dữ liệu (Backup Database) của SQL Server, sự khác biệt giữa kiểu Differential Backup và Transaction Log Backup là gì?',
+        options: {
+          A: 'Differential Backup chỉ sao lưu các dữ liệu thay đổi so với lần Differential trước đó; còn Transaction Log Backup sao lưu toàn bộ các bảng hệ thống và bảng người dùng',
+          B: 'Cả hai kiểu sao lưu này đều có thể sử dụng độc lập để khôi phục toàn bộ cơ sở dữ liệu mới hoàn toàn mà không cần phải có bản Full Backup ban đầu',
+          C: 'Differential Backup xóa sạch toàn bộ dữ liệu trong cơ sở dữ liệu sau khi sao lưu; còn Transaction Log Backup ...',
+          D: 'còn Transaction Log Backup (Nội dung phương án D bị cắt dở sau cụm "còn Transaction Log Backup" trong văn bản gốc)'
+        },
+        // Lưu ý: Trong văn bản gốc, ý so sánh đúng bị cắt dở ở cuối C và đầu D;
+        // giữ nguyên nguyên văn phương án A, B, C, D và ghi chú rõ phần bị cắt.
+        answer: 'A',
+        note: 'Lưu ý: Trong văn bản câu 40 bạn cung cấp, nội dung phương án C bị cắt ngang ("... còn Transaction Log Backup") và phương án D bị cắt dở. Theo chuẩn SQL Server: Differential Backup sao lưu dữ liệu thay đổi kể từ lần Full Backup gần nhất; Transaction Log Backup sao lưu nhật ký giao dịch kể từ lần sao lưu log gần nhất.'
+      }
+    ];
+
+    // =========================================================================
+    // TRẠNG THÁI ỨNG DỤNG & XÁO TRỘN CÂU HỎI + PHƯƠNG ÁN (A/B/C/D)
+    // =========================================================================
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    const state = {
+      mode: 'review', // 'review' | 'quiz'
+      searchQuery: '',
+      userAnswers: {}, // { [questionId]: originalOptionKey }
+      darkMode: false,
+      quizQuestionOrder: [],
+      quizOptionOrders: {},
+      onlyWrongQuizIds: null // null | Set<string>
+    };
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function randomizeQuiz(targetIds = null) {
+      const ids = targetIds || QUESTIONS.map(q => q.id);
+      state.quizQuestionOrder = shuffleArray(ids);
+      const nextOptionOrders = {};
+      QUESTIONS.forEach(q => {
+        nextOptionOrders[q.id] = shuffleArray(LETTERS);
+      });
+      state.quizOptionOrders = nextOptionOrders;
+    }
+
+    function applyTheme() {
+      const htmlEl = document.documentElement;
+      const labelEl = document.getElementById('themeLabel');
+      if (state.darkMode) {
+        htmlEl.classList.add('dark');
+        labelEl.textContent = 'Giao diện Sáng';
+      } else {
+        htmlEl.classList.remove('dark');
+        labelEl.textContent = 'Giao diện Tối';
+      }
+    }
+
+    function getFilteredQuestions() {
+      const q = state.searchQuery.trim().toLowerCase();
+
+      const matched = QUESTIONS.filter(item => {
+        if (state.mode === 'quiz' && state.onlyWrongQuizIds) {
+          return state.onlyWrongQuizIds.has(item.id);
+        }
+        if (!q || state.mode === 'quiz') return true;
+        const inQuestion = item.question.toLowerCase().includes(q) || item.qNum.toLowerCase().includes(q);
+        const inOptions = Object.values(item.options).some(opt => opt.toLowerCase().includes(q));
+        return inQuestion || inOptions;
+      });
+
+      if (state.mode === 'quiz') {
+        const rankMap = new Map();
+        state.quizQuestionOrder.forEach((id, idx) => rankMap.set(id, idx));
+        return matched.slice().sort((a, b) => (rankMap.get(a.id) ?? 0) - (rankMap.get(b.id) ?? 0));
+      }
+
+      return matched;
+    }
+
+    function renderQuizStats(filteredList) {
+      const statsBar = document.getElementById('quizStatsBar');
+      const retryWrongBtn = document.getElementById('retryWrongBtn');
+      const wrongBanner = document.getElementById('wrongModeBanner');
+
+      if (state.mode !== 'quiz') {
+        statsBar.classList.add('hidden');
+        wrongBanner.classList.add('hidden');
+        return;
+      }
+
+      statsBar.classList.remove('hidden');
+      wrongBanner.classList.toggle('hidden', !state.onlyWrongQuizIds);
+
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      filteredList.forEach(item => {
+        const chosen = state.userAnswers[item.id];
+        if (chosen) {
+          answered++;
+          if (chosen === item.answer) {
+            correct++;
+          } else {
+            wrong++;
+          }
+        }
+      });
+
+      const total = filteredList.length;
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+
+      document.getElementById('statAnswered').textContent = `${answered}/${total}`;
+      document.getElementById('statCorrect').textContent = String(correct);
+      document.getElementById('statWrong').textContent = String(wrong);
+      document.getElementById('statRate').textContent = `${accuracy}%`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      retryWrongBtn.textContent = `Ôn lại các câu làm sai (${wrong})`;
+      retryWrongBtn.disabled = wrong === 0;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      const emptyState = document.getElementById('emptyState');
+      const countText = document.getElementById('resultCountText');
+      const searchWrap = document.getElementById('searchWrap');
+
+      searchWrap.classList.toggle('hidden', state.mode === 'quiz');
+
+      const list = getFilteredQuestions();
+      renderQuizStats(list);
+
+      const modeLabel = state.mode === 'review' ? 'Ôn tập (Xem đáp án)' : 'Luyện thi (Ngẫu nhiên)';
+      countText.textContent = `Hiển thị ${list.length} câu hỏi • ${modeLabel}`;
+
+      container.innerHTML = '';
+
+      if (list.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      list.forEach((item, idx) => {
+        const card = document.createElement('article');
+        card.className = 'q-card';
+
+        const header = document.createElement('div');
+        header.className = 'q-header';
+
+        const badge = document.createElement('span');
+        badge.className = 'q-badge';
+        badge.textContent = 'SQL Server • 40 câu';
+
+        const indexTag = document.createElement('span');
+        indexTag.className = 'q-index';
+        indexTag.textContent = `#${idx + 1}`;
+
+        header.appendChild(badge);
+        header.appendChild(indexTag);
+
+        const title = document.createElement('h2');
+        title.className = 'q-title';
+
+        const qNumSpan = document.createElement('span');
+        qNumSpan.className = 'q-num';
+        qNumSpan.textContent = `${item.qNum}:`;
+
+        title.appendChild(qNumSpan);
+        title.appendChild(document.createTextNode(` ${item.question}`));
+
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options-list';
+
+        const optionKeysInDisplayOrder =
+          state.mode === 'quiz'
+            ? (state.quizOptionOrders[item.id] || LETTERS)
+            : LETTERS;
+
+        const chosenOriginalKey = state.userAnswers[item.id] || null;
+        const correctAnswerText = item.options[item.answer];
+
+        optionKeysInDisplayOrder.forEach((originalKey, displayIdx) => {
+          const displayLetter = LETTERS[displayIdx];
+          const optionText = item.options[originalKey];
+          const isCorrectOption = originalKey === item.answer || optionText === correctAnswerText;
+          const isChosenOption = originalKey === chosenOriginalKey;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn';
+
+          const letterSpan = document.createElement('span');
+          letterSpan.className = 'opt-letter';
+          letterSpan.textContent = displayLetter;
+
+          const textSpan = document.createElement('span');
+          textSpan.className = 'opt-text';
+          textSpan.textContent = optionText;
+
+          const tagSpan = document.createElement('span');
+          tagSpan.className = 'opt-tag';
+
+          if (state.mode === 'review') {
+            btn.disabled = true;
+            if (isCorrectOption) {
+              btn.classList.add('correct');
+              tagSpan.textContent = 'Đáp án đúng';
+            } else {
+              btn.classList.add('dimmed');
+            }
+          } else {
+            if (!chosenOriginalKey) {
+              btn.classList.add('interactive');
+              btn.addEventListener('click', () => {
+                state.userAnswers[item.id] = originalKey;
+                renderQuestions();
+              });
+            } else {
+              btn.disabled = true;
+              if (isCorrectOption) {
+                btn.classList.add('correct');
+                tagSpan.textContent = 'Đáp án đúng';
+              } else if (isChosenOption) {
+                btn.classList.add('wrong');
+                tagSpan.textContent = 'Bạn chọn sai';
+              } else {
+                btn.classList.add('dimmed');
+              }
+            }
+          }
+
+          btn.appendChild(letterSpan);
+          btn.appendChild(textSpan);
+          if (tagSpan.textContent) {
+            btn.appendChild(tagSpan);
+          }
+
+          optionsDiv.appendChild(btn);
+        });
+
+        card.appendChild(header);
+        card.appendChild(title);
+        card.appendChild(optionsDiv);
+
+        if (item.note && (state.mode === 'review' || chosenOriginalKey)) {
+          const noteDiv = document.createElement('div');
+          noteDiv.className = 'q-note';
+          noteDiv.textContent = item.note;
+          card.appendChild(noteDiv);
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // SỰ KIỆN ĐIỀU KHIỂN
+    // =========================================================================
+    document.getElementById('modeReviewBtn').addEventListener('click', () => {
+      state.mode = 'review';
+      state.onlyWrongQuizIds = null;
+      document.getElementById('modeReviewBtn').classList.add('active');
+      document.getElementById('modeQuizBtn').classList.remove('active');
+      renderQuestions();
+    });
+
+    document.getElementById('modeQuizBtn').addEventListener('click', () => {
+      state.mode = 'quiz';
+      state.onlyWrongQuizIds = null;
+      state.userAnswers = {};
+      document.getElementById('modeQuizBtn').classList.add('active');
+      document.getElementById('modeReviewBtn').classList.remove('active');
+      randomizeQuiz();
+      renderQuestions();
+    });
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      state.darkMode = !state.darkMode;
+      applyTheme();
+    });
+
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+    searchInput.addEventListener('input', e => {
+      state.searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', state.searchQuery.length === 0);
+      renderQuestions();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      state.searchQuery = '';
+      clearSearchBtn.classList.add('hidden');
+      renderQuestions();
+    });
+
+    document.getElementById('shuffleQuizBtn').addEventListener('click', () => {
+      state.onlyWrongQuizIds = null;
+      state.userAnswers = {};
+      randomizeQuiz();
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('retryWrongBtn').addEventListener('click', () => {
+      const currentList = getFilteredQuestions();
+      const wrongIds = currentList
+        .filter(item => state.userAnswers[item.id] && state.userAnswers[item.id] !== item.answer)
+        .map(item => item.id);
+
+      if (wrongIds.length === 0) return;
+
+      state.onlyWrongQuizIds = new Set(wrongIds);
+      state.userAnswers = {};
+      randomizeQuiz(wrongIds);
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('resetFilterBtn').addEventListener('click', () => {
+      state.onlyWrongQuizIds = null;
+      state.searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      if (state.mode === 'quiz') {
+        state.userAnswers = {};
+        randomizeQuiz();
+      }
+      renderQuestions();
+    });
+
+    // Khởi chạy ứng dụng
+    randomizeQuiz();
+    applyTheme();
+    renderQuestions();
+  </script>
+</body>
+</html>
+```
