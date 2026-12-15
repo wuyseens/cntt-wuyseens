@@ -1,1 +1,394 @@
+```html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trắc Nghiệm SQL Server</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              red: '#dc2626',
+              darkRed: '#991b1b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tùy chỉnh thanh cuộn ngang cho hàng chip bộ lọc */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen antialiased">
+  <!-- Khung ứng dụng chính căn giữa kiểu mobile-first -->
+  <div id="app" class="max-w-2xl mx-auto min-h-screen bg-slate-50 dark:bg-slate-900 shadow-xl flex flex-col relative">
+    <!-- Thanh điều hướng trên cùng (Top Bar) -->
+    <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-3 py-2.5 flex items-center justify-between gap-2">
+      <button
+        id="btnResetTop"
+        type="button"
+        title="Đặt lại bộ lọc & cuộn lên đầu"
+        class="p-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition flex items-center justify-center"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
 
+      <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white truncate text-center">
+        Trắc Nghiệm SQL Server
+      </h1>
+
+      <button
+        id="btnStatsMenu"
+        type="button"
+        title="Thống kê & Hướng dẫn"
+        class="p-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition flex items-center justify-center"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- Phần đầu trang: Thẻ tóm tắt, chuyển chế độ, tìm kiếm và bộ lọc -->
+    <section class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-3.5 pt-3.5 pb-3 space-y-3 shadow-sm">
+      <!-- Thẻ tóm tắt nổi bật (Hero Card) -->
+      <div class="flex items-center justify-between gap-3 bg-gradient-to-r from-red-50 via-white to-amber-50 dark:from-red-950/40 dark:via-slate-800/80 dark:to-slate-800/60 border border-red-100 dark:border-red-900/40 rounded-2xl p-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-red-600 text-white flex items-center justify-center shadow-md shadow-red-600/25 shrink-0">
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+              <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white truncate">
+              Trắc Nghiệm SQL Server
+            </div>
+            <div id="heroSubtitle" class="text-xs text-slate-600 dark:text-slate-400 truncate">
+              Ngân hàng 50 câu hỏi chuẩn T-SQL & Quản trị hệ thống
+            </div>
+          </div>
+        </div>
+        <span id="filteredCountBadge" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-red-600 text-white shrink-0">
+          50 câu
+        </span>
+      </div>
+
+      <!-- Hàng nút chuyển chế độ Ôn tập / Luyện thi / Giao diện tối -->
+      <div class="grid grid-cols-3 gap-2">
+        <button
+          id="modeReviewBtn"
+          type="button"
+          class="py-2.5 px-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition flex items-center justify-center gap-1.5"
+        >
+          <span>Ôn tập (Xem đáp án)</span>
+        </button>
+
+        <button
+          id="modeExamBtn"
+          type="button"
+          class="py-2.5 px-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition flex items-center justify-center gap-1.5"
+        >
+          <span>Luyện thi (Ngẫu nhiên)</span>
+        </button>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          class="py-2.5 px-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 transition flex items-center justify-center gap-1.5"
+        >
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Giao diện Tối</span>
+        </button>
+      </div>
+
+      <!-- Thanh tìm kiếm từ khóa -->
+      <div class="relative">
+        <span class="absolute inset-y-0 left-3 flex items-center text-slate-400 pointer-events-none">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+        </span>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Tìm kiếm từ khóa câu hỏi hoặc nội dung đáp án.."
+          class="w-full pl-9 pr-9 py-2.5 rounded-xl text-sm bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500/40 focus:border-red-500 transition"
+        />
+        <button
+          id="clearSearchBtn"
+          type="button"
+          class="hidden absolute inset-y-0 right-2.5 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1"
+          title="Xóa từ khóa"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Hàng chip lọc mức độ khó -->
+      <div id="difficultyChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <button data-diff="all" type="button" class="diff-chip px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap border transition">
+          Tất cả mức độ
+        </button>
+        <button data-diff="1" type="button" class="diff-chip px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap border transition">
+          Mức độ 1
+        </button>
+        <button data-diff="2" type="button" class="diff-chip px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap border transition">
+          Mức độ 2
+        </button>
+      </div>
+
+      <!-- Hàng chip lọc theo chương / chủ đề -->
+      <div id="topicChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <button data-topic="all" type="button" class="topic-chip px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition">
+          Tất cả các bài (50)
+        </button>
+        <button data-topic="c1-2" type="button" class="topic-chip px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition">
+          Chương 1–2: Cơ bản & Truy vấn
+        </button>
+        <button data-topic="c3-4" type="button" class="topic-chip px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition">
+          Chương 3–4: Function, SP, Trigger
+        </button>
+        <button data-topic="c5-6" type="button" class="topic-chip px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition">
+          Chương 5–6: Index, Bảo mật & Backup
+        </button>
+      </div>
+    </section>
+
+    <!-- Thanh trạng thái chế độ Luyện thi (chỉ hiển thị khi ở chế độ Luyện thi) -->
+    <div id="examHud" class="hidden sticky top-[57px] z-20 bg-amber-50/95 dark:bg-amber-950/90 backdrop-blur border-b border-amber-200 dark:border-amber-800 px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3 text-xs sm:text-sm font-bold text-amber-950 dark:text-amber-100">
+        <span id="examProgressText">Đã làm: 0/50</span>
+        <span class="text-emerald-700 dark:text-emerald-400" id="examScoreText">Điểm: 0</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          id="reshuffleExamBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-amber-300 dark:border-amber-700 hover:bg-amber-100 dark:hover:bg-slate-700 active:scale-95 transition"
+        >
+          Trộn lại
+        </button>
+        <button
+          id="submitExamBtn"
+          type="button"
+          class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-red-600 text-white hover:bg-red-700 active:scale-95 transition shadow-sm"
+        >
+          Nộp bài / Xem kết quả
+        </button>
+      </div>
+    </div>
+
+    <!-- Khu vực hiển thị danh sách câu hỏi -->
+    <main id="questionList" class="flex-1 px-3.5 py-4 space-y-4"></main>
+
+    <!-- Thông báo hộp thoại (thay thế hoàn toàn alert/confirm) -->
+    <div id="modalBackdrop" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+      <div id="modalCard" class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+        <div class="px-4 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <h2 id="modalTitle" class="font-bold text-base text-slate-900 dark:text-white">Thông báo</h2>
+          <button id="closeModalBtn" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+            ✕
+          </button>
+        </div>
+        <div id="modalBody" class="p-4 text-sm text-slate-700 dark:text-slate-300 space-y-3 max-h-[75vh] overflow-y-auto"></div>
+        <div id="modalFooter" class="px-4 py-3 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
+          <button id="modalOkBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-red-600 text-white hover:bg-red-700 transition">
+            Đóng
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DỮ LIỆU 50 CÂU HỎI TRẮC NGHIỆM SQL SERVER (ĐÁP ÁN CHUẨN ĐÃ KIỂM CHỨNG)
+    // =========================================================================
+    const QUESTIONS = [
+      {
+        id: 1,
+        topic: "c1-2",
+        topicLabel: "Chương 1–2: Cơ bản & Truy vấn",
+        diff: 1,
+        question: "Khi sử dụng câu lệnh INSERT INTO để nhập một chuỗi ký tự tiếng Việt có dấu vào cột kiểu NVARCHAR, ta cần đặt ký tự nào ngay trước cặp dấu nháy đơn chứa chuỗi?",
+        options: {
+          A: "Đặt ký tự dấu @ ngay trước cặp dấu nháy đơn (ví dụ @'Toán')",
+          B: "Đặt ký tự chữ N viết hoa ngay trước dấu nháy đơn (ví dụ N'Toán')",
+          C: "Đặt ký tự chữ V viết hoa ngay trước dấu nháy đơn (ví dụ V'Toán')",
+          D: "Đặt ký tự chữ U viết hoa ngay trước dấu nháy đơn (ví dụ U'Toán')"
+        },
+        answer: "B"
+      },
+      {
+        id: 2,
+        topic: "c3-4",
+        topicLabel: "Chương 3–4: Function, SP, Trigger",
+        diff: 2,
+        question: "Trong bài toán viết Trigger không cho phép xóa cùng lúc nhiều hơn 2 lớp trong bảng DMLOP, điều kiện kiểm tra nào được sử dụng trong Trigger FOR DELETE?",
+        options: {
+          A: "IF ((SELECT COUNT(*) FROM INSERTED) > 2) BEGIN PRINT ... ROLLBACK TRANSACTION END",
+          B: "IF ((SELECT COUNT(*) FROM DELETED) > 2) BEGIN PRINT ... ROLLBACK TRANSACTION END",
+          C: "IF ((SELECT COUNT(*) FROM DMLOP) > 2) BEGIN PRINT ... COMMIT TRANSACTION END",
+          D: "IF (@@FETCH_STATUS > 2) BEGIN PRINT ... ROLLBACK TRANSACTION END"
+        },
+        answer: "B"
+      },
+      {
+        id: 3,
+        topic: "c3-4",
+        topicLabel: "Chương 3–4: Function, SP, Trigger",
+        diff: 1,
+        question: "Khi tạo một Hàm trả về giá trị vô hướng (Scalar-valued Function) bằng lệnh CREATE FUNCTION, từ khóa quy định kiểu dữ liệu trả về ở phần đầu hàm được viết như thế nào?",
+        options: {
+          A: "Sử dụng từ khóa OUTPUT <kiểu_dữ_liệu> ngay sau danh sách tham số vào",
+          B: "Sử dụng từ khóa RETURN <kiểu_dữ_liệu> (không có chữ S ở cuối từ RETURN)",
+          C: "Sử dụng từ khóa EXPORT <kiểu_dữ_liệu> ngay trước từ khóa bắt đầu BEGIN",
+          D: "Sử dụng từ khóa RETURNS <kiểu_dữ_liệu> (có chữ S ở cuối từ RETURNS)"
+        },
+        answer: "D"
+      },
+      {
+        id: 4,
+        topic: "c5-6",
+        topicLabel: "Chương 5–6: Index, Bảo mật & Backup",
+        diff: 1,
+        question: "Nếu một bảng không có chỉ mục (Index), khi thực hiện tìm kiếm một dòng dữ liệu, SQL Server sẽ phải thực hiện thao tác nào gây ảnh hưởng xấu đến hiệu suất?",
+        options: {
+          A: "Thực hiện thao tác quét qua toàn bộ bảng (Table Scan)",
+          B: "Thực hiện thao tác khóa toàn bộ cơ sở dữ liệu (Database Lock)",
+          C: "Thực hiện thao tác tìm kiếm nhị phân trên cây (Index Seek)",
+          D: "Thực hiện thao tác biên dịch lại toàn bộ thủ tục (Recompile)"
+        },
+        answer: "A"
+      },
+      {
+        id: 5,
+        topic: "c1-2",
+        topicLabel: "Chương 1–2: Cơ bản & Truy vấn",
+        diff: 1,
+        question: "Khi sử dụng câu lệnh INSERT INTO ... SELECT ... để chèn dữ liệu lấy từ bảng khác vào bảng đích, yêu cầu bắt buộc đối với kết quả của lệnh SELECT là gì?",
+        options: {
+          A: "Tên các cột trong bảng nguồn phải giống hệt tên cột trong bảng đích",
+          B: "Số cột phải bằng với số cột cần nhập và tương thích về kiểu dữ liệu",
+          C: "Bảng nguồn bắt buộc phải có số lượng dòng ít hơn 100 dòng dữ liệu",
+          D: "Câu lệnh SELECT bắt buộc phải sử dụng mệnh đề phân nhóm GROUP BY"
+        },
+        answer: "B"
+      },
+      {
+        id: 6,
+        topic: "c3-4",
+        topicLabel: "Chương 3–4: Function, SP, Trigger",
+        diff: 1,
+        question: "Khi gọi một Hàm vô hướng do người dùng tự định nghĩa (ví dụ hàm XEPLOAI) ở bên trong câu lệnh SELECT, quy tắc viết lời gọi hàm bắt buộc là gì?",
+        options: {
+          A: "Phải ghi kèm tên chủ sở hữu (schema) phía trước tên hàm, ví dụ: dbo.XEPLOAI(Diem)",
+          B: "Phải đặt dấu @ ngay phía trước tên hàm khi gọi, ví dụ: @XEPLOAI(Diem)",
+          C: "Không được viết dấu ngoặc đơn chứa tham số khi gọi hàm ở trong câu lệnh SELECT",
+          D: "Phải đặt từ khóa EXECUTE ngay phía trước tên hàm, ví dụ: EXEC XEPLOAI(Diem)"
+        },
+        answer: "A"
+      },
+      {
+        id: 7,
+        topic: "c3-4",
+        topicLabel: "Chương 3–4: Function, SP, Trigger",
+        diff: 2,
+        question: "Trong phần thân của một Trigger được định nghĩa cho sự kiện INSERT, UPDATE, hàm kiểm tra IF UPDATE(<tên_cột>) có tác dụng gì?",
+        options: {
+          A: "Kiểm tra xem người dùng đang thực hiện thao tác có thuộc nhóm quyền quản trị viên hệ thống Sysadmin hay không",
+          B: "Kiểm tra xem cột đó có đang bị xóa khỏi cấu trúc của bảng thông qua lệnh ALTER TABLE DROP COLUMN hay không",
+          C: "Tự động thực hiện câu lệnh cập nhật giá trị của cột đó tăng thêm 1 đơn vị mà không cần viết câu lệnh UPDATE...SET",
+          D: "Kiểm tra xem câu lệnh vừa kích hoạt Trigger có làm thay đổi (tác động) dữ liệu lên cột được chỉ định hay không (chỉ dùng cho Insert, Update)"
+        },
+        answer: "D"
+      },
+      {
+        id: 8,
+        topic: "c1-2",
+        topicLabel: "Chương 1–2: Cơ bản & Truy vấn",
+        diff: 2,
+        question: "Trong SQL Server, mệnh đề COMPUTE ... BY <tên_cột> đặt ở cuối câu lệnh SELECT có tác dụng gì và yêu cầu đi kèm nào?",
+        options: {
+          A: "Xóa bỏ các nhóm dữ liệu có tổng bằng không và bắt buộc phải đi kèm mệnh đề HAVING",
+          B: "Tạo dòng thống kê dữ liệu theo từng nhóm ở kết quả và bắt buộc phải đi kèm mệnh đề ORDER BY cột đó",
+          C: "Sắp xếp lại thứ tự vật lý của bảng dữ liệu gốc và bắt buộc phải đi kèm từ khóa DISTINCT",
+          D: "Tạo một bảng dữ liệu mới lưu trữ kết quả thống kê và bắt buộc phải đi kèm mệnh đề INTO"
+        },
+        answer: "B"
+      },
+      {
+        id: 9,
+        topic: "c1-2",
+        topicLabel: "Chương 1–2: Cơ bản & Truy vấn",
+        diff: 1,
+        question: "Trong mô hình Client/Server của SQL Server, nhóm phương thức kết nối nào sau đây được hỗ trợ để các ứng dụng máy trạm giao tiếp với máy chủ?",
+        options: {
+          A: "Phương thức HTML, CSS, XML và JSON",
+          B: "Phương thức HTTP, FTP, SMTP và POP3",
+          C: "Phương thức BIOS, CMOS, UEFI và SATA",
+          D: "Phương thức OLE DB, ODBC và DB-Library"
+        },
+        answer: "D"
+      },
+      {
+        id: 10,
+        topic: "c3-4",
+        topicLabel: "Chương 3–4: Function, SP, Trigger",
+        diff: 1,
+        question: "Trong thủ tục lưu trữ của SQL Server, lệnh RETURN được dùng để kết thúc thủ tục và trả về một giá trị số nguyên. Theo quy ước chuẩn, giá trị mặc định khi thành công và không thành công là gì?",
+        options: {
+          A: "Mặc định thành công là RETURN NULL, quy ước không thành công là RETURN ERROR",
+          B: "Mặc định thành công là RETURN TRUE, quy ước không thành công là RETURN FALSE",
+          C: "Mặc định thành công là RETURN 0, quy ước không thành công là RETURN -1 (hoặc khác 0)",
+          D: "Mặc định thành công là RETURN 100, quy ước không thành công là RETURN 0"
+        },
+        answer: "C"
+      },
+      {
+        id: 11,
+        topic: "c3-4",
+        topicLabel: "Chương 3–4: Function, SP, Trigger",
+        diff: 2,
+        question: "Điểm khác biệt cơ bản nhất giữa đối tượng Hàm (Function) và Thủ tục lưu trữ (Stored Procedure) trong SQL Server là gì?",
+        options: {
+          A: "Hàm được gọi thực thi độc lập bằng từ khóa EXECUTE, còn Thủ tục lưu trữ bắt buộc phải nhúng vào trong mệnh đề WHERE của lệnh SELECT",
+          B: "Thủ tục lưu trữ không được phép nhận tham số đầu vào, còn Hàm cho phép khai báo tối đa 5000 tham số đầu vào và đầu ra",
+          C: "Thủ tục lưu trữ chỉ được phép chứa câu lệnh SELECT, còn Hàm được phép thực hiện các lệnh INSERT, UPDATE, DELETE trên các bảng thật",
+          D: "Hàm luôn bắt buộc phải trả về một giá trị (kiểu vô hướng hoặc kiểu bảng) thông qua lệnh RETURN và có thể dùng trực tiếp trong câu lệnh SELECT"
+        },
+        answer: "D"
+      },
+      {
+        id: 12,
+        topic: "c3-4",
+        topicLabel: "Chương 3–4: Function, SP, Trigger",
+        diff: 1,
+        question: "Khi một thủ tục lưu trữ có sử dụng tham số đầu ra (tham số xuất để trả giá trị về cho biến ở lời gọi), ta phải dùng từ khóa nào khi khai báo tham số và khi gọi thủ tục?",
+        options: {
+          A: "Thêm từ khóa RETURN sau kiểu dữ liệu lúc khai báo và thêm từ khóa GET sau tên biến ở trong lời gọi thủ tục",
+          B: "Thêm từ
